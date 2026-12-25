@@ -1,0 +1,47 @@
+[15:55:31] action: [D] Debugger.enable + setSkipAllPauses(true), goto commit
+[15:55:31] request: GET document https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:55:32] navigate: main=True url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:55:32] goto-commit: status=200
+[15:55:32] request: GET script https://www.spolicy.com/assets/index-42e51312.js
+[15:55:32] request: GET stylesheet https://www.spolicy.com/assets/index-68f7196d.css
+[15:55:32] request: GET script https://hm.baidu.com/hm.js?6146f11e5afab71309b3accbfc4a932e
+[15:55:32] console: [error] Permissions policy violation: unload is not allowed in this document.
+[15:55:32] request: GET image https://hm.baidu.com/hm.gif?hca=7AA0DD094637E7E5&cc=1&ck=1&cl=24-bit&ds=1600x900&vl=900&et=0&ja=0&ln=zh-cn&lo=0&rnd=2100434907&si=
+[15:55:32] request: GET script https://aq.pogpt.cn/embedChatbot.js?v=20261023-policy-route-close-r3
+[15:55:34] navigate: main=True url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:55:34] request: GET image https://www.spolicy.com/assets/logo3-5403f631.svg
+[15:55:34] request: GET image https://www.spolicy.com/assets/logo1-34e493fa.svg
+[15:55:34] request: GET image https://www.spolicy.com/assets/qr-11b29d8e.png
+[15:55:34] request: GET image https://www.spolicy.com/assets/zixun-a5534a96.svg
+[15:55:34] request: GET xhr https://www.spolicy.com/info_api/hotSearchTerms/findHotSearchTerms
+[15:55:34] request: GET xhr https://www.spolicy.com/info_api/policyType/findTypeShow
+[15:55:34] request: GET script https://www.spolicy.com/assets/Index-8134be9a.js
+[15:55:34] request: GET script https://www.spolicy.com/assets/TheNewsAndRank-6a0b149f.js
+[15:55:34] request: GET stylesheet https://www.spolicy.com/assets/TheNewsAndRank-54924504.css
+[15:55:34] request: GET script https://www.spolicy.com/assets/TypePolicy-6d707a60.js
+[15:55:34] request: GET stylesheet https://www.spolicy.com/assets/TypePolicy-74f747ab.css
+[15:55:34] request: GET script https://www.spolicy.com/assets/PolicyList-dccb8fb1.js
+[15:55:34] request: GET stylesheet https://www.spolicy.com/assets/PolicyList-6930988c.css
+[15:55:34] request: GET script https://www.spolicy.com/assets/YEmpty-b1fad4b5.js
+[15:55:34] request: GET script https://www.spolicy.com/assets/lodash-0e607065.js
+[15:55:34] request: GET script https://www.spolicy.com/assets/usePolicy-ffb705df.js
+[15:55:34] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure 
+[15:55:34] request: GET image https://img.spolicy.com/-20261127094707.
+[15:55:34] navigate: main=True url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:55:34] request: GET xhr https://www.spolicy.com/info_api/customerVisits/browse
+[15:55:34] request: POST xhr https://www.spolicy.com/info_api/policyType/showPolicyType
+[15:55:34] request: GET xhr https://www.spolicy.com/info_api/policyInfo/specificPolicyInfoFive
+[15:55:34] request: GET xhr https://www.spolicy.com/info_api/policyInfo/findPolicyInfoClick
+[15:55:34] request: GET xhr https://www.spolicy.com/info_api/customer/info
+[15:55:34] console: [error] Refused to set unsafe header "Connection"
+[15:55:34] console: [error] Refused to set unsafe header "User-Agent"
+[15:55:34] request: GET xhr https://customer.yqyk.nbyouce.cn/api/homeInfo/monthlyInfo?page=1&pageSize=5&keyWord=&type=0
+[15:55:34] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure 
+[15:55:34] request: GET image https://img.spolicy.com/%E6%94%BF%E7%AD%96%E8%A6%81%E9%97%BB-20240402142324.png
+[15:55:34] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure 
+[15:55:34] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure 
+[15:55:34] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure 
+[15:55:34] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure 
+[15:55:44] action: done waiting; paused total seen after skipAllPauses (should be 0)
+[15:56:06] state: {"url": "https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A", "title": "宁波优策信息技术有限公司", "readyState": "complete", "body_text_len": 5324, "body_text_head": "全国\n政策类型\n政策服务\n政策匹配\n产业资讯\n关于我们\n搜索\n首页\n政策类型\n公示公告\n关于刘清汝等78位同志取得交通运输工程专业中级专业技术资格的通知 阜人社秘〔2026〕45号\n各县、市、区人力资源和社会保障局，市直有关单位： 经阜阳市", "scripts": 4}
+[15:56:06] screenshot: D.png

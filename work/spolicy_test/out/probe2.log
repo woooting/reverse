@@ -1,0 +1,7 @@
+[15:57:08] action: [C2] Debugger.enable; goto commit
+[15:57:08] goto-commit: status=200
+[15:57:09] probe: frame1 fn=s col=760709
+[15:57:09] s-source: saved len=4072
+[15:57:09] i-table: saved len=1465
+[15:57:09] n-table: saved len=807
+[15:57:09] misc: keys => 243 

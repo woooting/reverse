@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第一题 js混淆源码乱码 - 猿人学爬虫逆向练习平台</title>
+    <link rel="stylesheet" href="/static/new_match/css/home.css?v=20260914">
+<link rel="stylesheet" href="/static/new_match/css/index.css">
+<link rel="stylesheet" href="/static/new_match/css/question.css">
+<link rel="stylesheet" href="/static/new_match/css/common.css">
+<script src="/static/new_match/jquery/jquery.js"></script>
+<script src="/static/new_match/alert.js"></script>
+<link rel="stylesheet" href="/static/new_match/modallayer/modallayer.min.css">
+<script src="/static/new_match/modallayer/modallayer-ie.min.js"></script>
+<script src="/static/new_match/js/tierStyleMap.js"></script>
+<script src="/static/new_match/js/expUp.js"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var params = new URLSearchParams(location.search);
+        var ch = params.get('u');
+        if (ch) {
+          _hmt.push(['_setCustomVar', 1, 'source', ch]);
+        }
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?f80b2b389f44bbfb3bfe1704817d44e0";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+
+<script>
+(function () {
+  var CONFIG = {
+    siteName: "猿人学练习平台",
+    title: "请使用电脑访问",
+    desc: "当前练习平台主要面向 PC 浏览器设计，题目阅读、控制台调试、抓包分析与脚本运行都依赖桌面环境。为了获得完整体验，请使用电脑访问。",
+    subDesc: "手机端暂不开放，给你带来不便，敬请谅解。",
+    minWidth: 900,          // 小于这个宽度，且命中移动端特征时触发
+    blockTablet: false      // 是否连平板一起拦截，true=拦平板，false=默认只拦手机
+  };
+
+  function isMobileUA() {
+    var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+    return /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Windows Phone/i.test(ua);
+  }
+
+  function isTabletUA() {
+    var ua = navigator.userAgent || "";
+    return /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+  }
+
+  function isSmallScreen() {
+    return Math.min(window.innerWidth || 0, window.innerHeight || 0) < CONFIG.minWidth;
+  }
+
+  function shouldBlock() {
+    if (CONFIG.blockTablet) {
+      return (isMobileUA() || isTabletUA()) && isSmallScreen();
+    }
+    return isMobileUA() && isSmallScreen();
+  }
+
+  if (!shouldBlock()) return;
+  if (window.__yrxMobileBlocked__) return;
+  window.__yrxMobileBlocked__ = true;
+
+  var style = document.createElement("style");
+  style.innerHTML = `
+    html.yrx-mobile-blocked,
+    body.yrx-mobile-blocked{
+      overflow:hidden !important;
+      height:100% !important;
+      touch-action:none !important;
+    }
+
+    .yrx-mobile-mask{
+      position:fixed;
+      inset:0;
+      z-index:999999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+      background:
+        radial-gradient(circle at top left, rgba(255,193,120,.20), transparent 32%),
+        radial-gradient(circle at top right, rgba(255,140,60,.16), transparent 30%),
+        linear-gradient(180deg, rgba(255,248,240,.98), rgba(255,252,248,.98));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    }
+
+    .yrx-mobile-card{
+      width:min(92vw, 420px);
+      background:rgba(255,255,255,.96);
+      border:1px solid rgba(241,127,25,.14);
+      border-radius:22px;
+      box-shadow:
+        0 20px 60px rgba(0,0,0,.10),
+        0 8px 24px rgba(241,127,25,.08);
+      overflow:hidden;
+      animation: yrxMobileFadeUp .28s cubic-bezier(.2,.9,.2,1);
+    }
+
+    @keyframes yrxMobileFadeUp{
+      from{ opacity:0; transform:translateY(16px) scale(.98); }
+      to{ opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    .yrx-mobile-head{
+      padding:20px 22px 14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background:linear-gradient(180deg, rgba(255,247,235,.95), rgba(255,255,255,.92));
+      border-bottom:1px solid rgba(0,0,0,.04);
+    }
+
+    .yrx-mobile-icon{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      flex:0 0 44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, rgba(255,138,48,.14), rgba(255,122,0,.08));
+      border:1px solid rgba(255,122,0,.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+      font-size:22px;
+    }
+
+    .yrx-mobile-head-text{
+      min-width:0;
+    }
+
+    .yrx-mobile-site{
+      font-size:12px;
+      color:#9a6a30;
+      font-weight:700;
+      margin-bottom:4px;
+      letter-spacing:.2px;
+    }
+
+    .yrx-mobile-title{
+      font-size:20px;
+      line-height:1.3;
+      color:#1f1f1f;
+      font-weight:900;
+      margin:0;
+    }
+
+    .yrx-mobile-body{
+      padding:18px 22px 12px;
+      color:#444;
+    }
+
+    .yrx-mobile-desc{
+      margin:0 0 12px;
+      font-size:14px;
+      line-height:1.9;
+      color:#444;
+    }
+
+    .yrx-mobile-sub{
+      margin:0;
+      font-size:13px;
+      line-height:1.8;
+      color:#8a6b42;
+      background:rgba(255,247,230,.75);
+      border:1px solid rgba(255,122,0,.10);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+
+    .yrx-mobile-footer{
+      padding:14px 22px 22px;
+    }
+
+    .yrx-mobile-btn{
+      width:100%;
+      height:46px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(180deg, #f59a39, #f17f19);
+      color:#fff;
+      font-size:15px;
+      font-weight:800;
+      letter-spacing:.2px;
+      box-shadow:0 10px 24px rgba(241,127,25,.22);
+    }
+
+    .yrx-mobile-tips{
+      margin-top:10px;
+      text-align:center;
+      font-size:12px;
+      color:#9a8b7a;
+      line-height:1.7;
+    }
+  `;
+  document.head.appendChild(style);
+
+  function mountBlocker() {
+    document.documentElement.classList.add("yrx-mobile-blocked");
+    document.body.classList.add("yrx-mobile-blocked");
+
+    var wrap = document.createElement("div");
+    wrap.className = "yrx-mobile-mask";
+    wrap.innerHTML = `
+      <div class="yrx-mobile-card" role="dialog" aria-modal="true" aria-label="请使用电脑访问">
+        <div class="yrx-mobile-head">
+          <div class="yrx-mobile-icon">💻</div>
+          <div class="yrx-mobile-head-text">
+            <div class="yrx-mobile-site">${CONFIG.siteName}</div>
+            <h2 class="yrx-mobile-title">${CONFIG.title}</h2>
+          </div>
+        </div>
+        <div class="yrx-mobile-body">
+          <p class="yrx-mobile-desc">${CONFIG.desc}</p>
+          <p class="yrx-mobile-sub">${CONFIG.subDesc}</p>
+        </div>
+        <div class="yrx-mobile-footer">
+          <button class="yrx-mobile-btn" type="button">我知道了</button>
+          <div class="yrx-mobile-tips">建议使用 Chrome / Edge 等桌面浏览器访问</div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(wrap);
+
+    var btn = wrap.querySelector(".yrx-mobile-btn");
+    btn.addEventListener("click", function () {
+      // 不关闭遮罩，只做轻微反馈，避免用户误以为还能继续使用
+      btn.innerText = "请使用电脑访问";
+      btn.style.opacity = "0.92";
+    });
+
+    ["touchmove", "wheel", "scroll"].forEach(function (evt) {
+      wrap.addEventListener(evt, function (e) {
+        e.preventDefault();
+      }, { passive: false });
+    });
+  }
+
+  if (document.body) {
+    mountBlocker();
+  } else {
+    document.addEventListener("DOMContentLoaded", mountBlocker);
+  }
+})();
+</script>
+    <link rel="stylesheet" href="/static/new_match/css/question-page.css">
+</head>
+<body>
+
+<style>
+/* AI简历测评入口的 NEW 角标。样式内嵌在模板里而不是写进 home.css，
+   是为了不用 bump ?v= 破静态缓存；这次改动只涉及这一个模板文件。 */
+.yrx-new-tag {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 700;
+    font-style: normal;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7a18, #ff3d00);
+    border-radius: 7px;
+    vertical-align: top;
+    letter-spacing: .5px;
+}
+</style>
+<header>
+    <div class="header-container">
+        <div class="header-logo center" onclick="location.href='/';" style="cursor: pointer;">
+            <div class="header-logo-title"><img height="50" src="/static/new_match/images/logo.png" alt=""></div>
+            <div class="header-logo-desc">
+                逆向反混淆练习平台
+            </div>
+        </div>
+        <div class="header-menu">
+            <a href="/" class="header-menu-item header-menu-item-active"><span>首页</span></a>
+            <a href="https://resume.yuanrenxue.cn/" class="header-menu-item" target="_blank"><span>AI简历测评<i class="yrx-new-tag">NEW</i></span></a>
+            <a href="https://j.youzan.com/3OMDUQ" class="header-menu-item" target="_blank"><span>猿人学爬虫逆向课</span></a>
+            <a href="https://tool.yuanrenxue.cn/" class="header-menu-item" target="_blank"><span>采集分析工具</span></a>
+            <a href="https://jsvmp.net/" class="header-menu-item" target="_blank"><span>JS盾</span></a>
+            <a href="https://www.yuanrenxue.cn/" class="header-menu-item" target="_blank"><span>猿人学官网</span></a>
+        </div>
+        <div class="user-info center">
+            <!-- 未登录 -->
+            <button class="login-btn">登录/注册</button>
+            <!-- 已登录 -->
+
+            <div class="user-menu-wrap" style="position: relative; display: inline-block;">
+              <div class="user-logo isLogin" style="display:none;"></div>
+
+              <div class="user-dropdown" style="display:none;">
+                <a href="/profile" class="user-dropdown-item">个人中心</a>
+                <a href="javascript:void(0)" class="user-dropdown-item js-logout">登出</a>
+              </div>
+            </div>
+            <div class="user-name isLogin user-menu-wrap user-menu-trigger" style="display: none"><span class="caret"></span></div>
+        </div>
+    </div>
+</header>
+<div class="bg">
+    <div class="login-box">
+        <span class="close">×</span>
+        <p class="login-title">
+            <img height="45" src="/static/new_match/images/logo.png" alt=""><br>
+            逆向反混淆练习平台
+        </p>
+        <!-- 登录 -->
+        <div class="login-content">
+            <p class="login-type">
+                <span class="act type1">微信登录</span>
+            </p>
+            <div class="wx-login" style="text-align: center;">
+                <div id="login_container"></div>
+            </div>
+<!--            <div class="wx-login-no-account" style="display: none">-->
+<!--                <div style="font-size: 14px;color: #666;margin: 0 20px;">未查询到微信绑定的账号，是否需要注册</div>-->
+<!--                <button type="button" id="register-new-account">注册新账号</button>-->
+<!--                <button type="button" id="bind-exist-account">绑定已有账号</button>-->
+<!--            </div>-->
+<!--            <div class="register" style="display: none">-->
+<!--                注册新账号-->
+<!--                <input type="text" placeholder="请输入您要注册的昵称，默认使用微信名~">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <input type="password" placeholder="重复密码">-->
+<!--                <input type="text" placeholder="请输入邀请码">-->
+<!--                没有邀请码请扫描下方微信，备注“邀请码”领取（邀请码完全免费）-->
+<!--                <div class="ewm2"></div>-->
+<!--                <button id="register">注册</button>-->
+<!--            </div>-->
+<!--            <div class="bind-old-account" style="display: none">-->
+<!--                绑定旧账号-->
+<!--                <input type="text" placeholder="请输入注册时的账号">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <button id="login">绑定</button>-->
+<!--            </div>-->
+        </div>
+        <!-- 登录之后 -->
+        <div class="login-after">
+            扫码加好友 <br>
+            获取<b>猿人学比赛题解题攻略.pdf </b><br>
+            进混淆对抗练习群
+            <div class="ewm"></div>
+        </div>
+
+    </div>
+</div>
+
+<!--<div class="bg">-->
+<!--    <div class="login-box">-->
+<!--        <span class="close">×</span>-->
+<!--        <p class="login-title">-->
+<!--            <img height="45" src="/static/new_match/images/logo.png" alt=""><br>-->
+<!--            逆向反混淆练习平台-->
+<!--        </p>-->
+<!--        &lt;!&ndash; 登录 &ndash;&gt;-->
+<!--        <div class="login-content">-->
+<!--            <p class="login-type">-->
+<!--                <span class="act type1">微信登录</span>-->
+<!--            </p>-->
+<!--            <div class="wx-login" style="text-align: center;">-->
+<!--                <div id="login_container"></div>-->
+<!--            </div>-->
+<!--            <div class="wx-login-no-account" style="display: none">-->
+<!--                <div style="font-size: 14px;color: #666;margin: 0 20px;">未查询到微信绑定的账号，是否需要注册</div>-->
+<!--                <button type="button" id="register-new-account">注册新账号</button>-->
+<!--                <button type="button" id="bind-exist-account">绑定已有账号</button>-->
+<!--            </div>-->
+<!--            <div class="register" style="display: none">-->
+<!--                注册新账号-->
+<!--                <input type="text" placeholder="请输入您要注册的昵称，默认使用微信名~">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <input type="password" placeholder="重复密码">-->
+<!--                <input type="text" placeholder="请输入邀请码">-->
+<!--                没有邀请码请扫描下方微信，备注“邀请码”领取（邀请码完全免费）-->
+<!--                <div class="ewm2"></div>-->
+<!--                <button id="register">注册</button>-->
+<!--            </div>-->
+<!--            <div class="bind-old-account" style="display: none">-->
+<!--                绑定旧账号-->
+<!--                <input type="text" placeholder="请输入注册时的账号">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <button id="login">绑定</button>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash; 登录之后 &ndash;&gt;-->
+<!--        <div class="login-after">-->
+<!--            扫码加好友 <br>-->
+<!--            获取<b>猿人学比赛题解题攻略.pdf </b><br>-->
+<!--            进混淆对抗练习群-->
+<!--            <div class="ewm"></div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+<script>
+(function () {
+    // 避免重复插入
+    if (document.getElementById('yrx-feedback-btn')) return;
+
+    // 注入样式
+    var style = document.createElement('style');
+    style.innerHTML = `
+        #yrx-feedback-btn {
+            position: fixed;
+            right: 28px;
+            bottom: 32px;
+            z-index: 99999;
+            width: 132px;
+            height: 46px;
+            line-height: 46px;
+            text-align: center;
+            background: linear-gradient(135deg, #ff7a18, #ff3d00);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 24px;
+            box-shadow: 0 8px 22px rgba(255, 90, 0, 0.35);
+            cursor: pointer;
+            user-select: none;
+            transition: all .2s ease;
+        }
+
+        #yrx-feedback-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(255, 90, 0, 0.48);
+        }
+
+        #yrx-feedback-panel-mask {
+            position: fixed;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, .38);
+            z-index: 99998;
+            display: none;
+        }
+
+        #yrx-feedback-panel {
+            position: fixed;
+            right: 28px;
+            bottom: 92px;
+            z-index: 99999;
+            width: 280px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+            padding: 20px;
+            display: none;
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+        }
+
+        #yrx-feedback-panel h3 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: #222;
+        }
+
+        #yrx-feedback-panel p {
+            margin: 8px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        #yrx-feedback-panel .qq {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ff4d00;
+            letter-spacing: 1px;
+        }
+
+        #yrx-feedback-close {
+            position: absolute;
+            right: 14px;
+            top: 10px;
+            font-size: 22px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        #yrx-feedback-close:hover {
+            color: #333;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // 遮罩
+    var mask = document.createElement('div');
+    mask.id = 'yrx-feedback-panel-mask';
+
+    // 反馈面板
+    var panel = document.createElement('div');
+    panel.id = 'yrx-feedback-panel';
+    panel.innerHTML = `
+        <span id="yrx-feedback-close">×</span>
+        <h3>问题反馈</h3>
+        <p>如果你在使用网站时发现问题，欢迎联系我们反馈。</p>
+        <p>联系 QQ：</p>
+        <p class="qq">605226760</p>
+    `;
+
+    // 按钮
+    var btn = document.createElement('div');
+    btn.id = 'yrx-feedback-btn';
+    btn.innerText = '问题反馈';
+
+    document.body.appendChild(mask);
+    document.body.appendChild(panel);
+    document.body.appendChild(btn);
+
+    function showPanel() {
+        mask.style.display = 'block';
+        panel.style.display = 'block';
+    }
+
+    function hidePanel() {
+        mask.style.display = 'none';
+        panel.style.display = 'none';
+    }
+
+    btn.addEventListener('click', showPanel);
+    mask.addEventListener('click', hidePanel);
+    document.getElementById('yrx-feedback-close').addEventListener('click', hidePanel);
+})();
+</script>
+<div class="question-content" style="top: 50px">
+    <!--    <div style="width: 1170px;margin: auto;"></div>-->
+    <div class="left-content">
+        <div class="left-content-title">
+            <div class="left-content-text" id="topic-title"></div>
+        </div>
+        <div class="left-content-main">
+            <div class="left-content-text">
+                <div style="font-size:15px;color:#333;font-weight:700;margin-bottom:10px;">
+                    题目：js 混淆 - 源码乱码
+                </div>
+
+                <div style="line-height:1.8;">
+                    <p style="margin:0 0 10px;">
+                        山风掠过衣袖，你忽觉周身灵机被某种无形的秩序牵引。
+                        远处石壁上有一段天然纹路。
+                        你屏息凝神后，石壁上赫然出现几个大字 <strong>js 混淆 - 源码乱码</strong>。
+                    </p>
+
+                    <p style="margin:0 0 8px;">
+                        <b>试炼目标：</b>请使用爬虫脚本请求本页的全部5页数据
+                    </p>
+
+                    <div style="margin:10px 0 8px;"><b>试炼步骤：</b></div>
+                    <ol style="margin:0 0 10px;padding-left:18px;color:#666;">
+                        <li>本页面抓包后，你会看到向<code style="background:#f6f7f9;padding:2px 6px;border-radius:6px;">/api/question/1</code>接口发送了一个GET请求</li>
+                        <li>请先 <b>通过逆向</b>，准确模拟 m 参数的生成逻辑</li>
+                        <li>当一切准备就绪后，请使用爬虫脚本，请求所有页码对应的数据，并计算这些值的 <b>加和</b></li>
+                        <li>请将最后值的加和填入输入框，并 <b>提交答案</b>。</li>
+                    </ol>
+
+                    <div style="padding:10px 12px;background:rgba(255,247,230,1);border-radius:8px;color:#8a4b00;">
+                        <b>提醒：</b>发送最后一页时，请将 userAgent 修改为：yuanrenxue，否则将不会返回最后一页的数据
+                    </div>
+                    <div style="margin-top:1%;padding:10px 12px;background:rgba(255,247,230,1);border-radius:8px;color:#8a4b00;">
+                        <b>提醒2：</b>发送请求时请携带 sessionid 参数，每个已登录用户 数字答案都不同~
+                    </div>
+                </div>
+            </div>
+            <div class="pgx" id="pgxPager">
+
+
+  <div class="pgx-list" id="pgxList">
+    <!-- JS 渲染 -->
+  </div>
+
+  <div class="pgx-footer">
+    <button class="pgx-btn" id="pgxPrev">上一页</button>
+
+    <div class="pgx-pages" id="pgxPages">
+      <!-- 固定写死 5 页 -->
+      <button class="pgx-page is-active" data-page="1">1</button>
+      <button class="pgx-page" data-page="2">2</button>
+      <button class="pgx-page" data-page="3">3</button>
+      <button class="pgx-page" data-page="4">4</button>
+      <button class="pgx-page" data-page="5">5</button>
+    </div>
+
+    <button class="pgx-btn" id="pgxNext">下一页</button>
+  </div>
+
+  <div class="pgx-debug" id="pgxDebug" style="display:none;"></div>
+</div>
+
+            <div style="margin-top: 20px">
+                <div class="captcha-prompt">答案输入此提交框内，点击提交即可</div>
+                <div style="text-align: -webkit-center;">
+                    <input type="text" id="answer" class="form-control"
+                           style="margin-top: 20px; width: 170px;height: 42px;text-align: center">
+                </div>
+            </div>
+        </div>
+
+        <div class="left-content-operate center">
+            <div class="left-content-button" data-toggle="modal" data-target="#submit_code" onclick="submit()">
+                提交答案
+            </div>
+        </div>
+    </div>
+    <div class="right-aside">
+        <div class="right-card" id="sideCard">
+
+            <div class="right-card-title">试炼信息</div>
+            <div class="right-card-split"></div>
+            <div class="side-body">
+                <!-- 1) 元信息 -->
+                <div class="side-sec">
+                    <div class="side-sec-title">题目信息</div>
+                    <div class="meta">
+                        <div class="meta-row"><span>难度</span><b id="metaDifficulty">-</b></div>
+                        <div class="meta-row"><span>经验值</span><b id="metaScore">-</b></div>
+                    </div>
+                    <div class="tags" id="metaTags" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- 2) 题目规则 -->
+                <div class="side-sec">
+                    <div class="side-sec-title">规则</div>
+                    <ul class="side-list">
+                        <li>1. 大部分题目，每位修士答案皆不同</li>
+                        <li>2. 提交接口提交过频会导致账号被封禁</li>
+                        <li>3. 扫描下方二维码可以联系作者，反馈问题，提交BUG等</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="wechat-info">
+                <img width="100%" src="/static/new_match/images/wechat-group.png" alt="">
+                加我微信
+                <br>
+                领取比赛题解题攻略
+                <br>
+                拉你进反混淆分享群
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <div class="footer-container" style="justify-content:space-around">
+        <div class="footer-text">
+            Copyright © 2026 猿人学 Python <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">备案号：蜀ICP备2022000052号-2</a>
+        </div>
+    </div>
+</footer>
+<script src="/static/new_match/question/general.js"></script>
+<script src="/static/new_match/js/common.js?v=20260914"></script>
+<script src="/static/match/safety/uyt.js"></script>
+<script src="/static/match/safety/uzt.js"></script>
+<script>
+    let _ajax = $.ajax
+    $.ajax = function (){
+        if (arguments[0].url === "/api/match/1"){
+            window.match1 = arguments[0].data.m
+        }
+        else {
+            _ajax.apply(this, arguments)
+        }
+    }
+</script>
+<script>window.a='isMRQsxrU]xtDhMbZJrrdvxPiiuypx]qz}® g°¤¯©¡tª¥¯º§¯·£¢³²¯¥ Äº¡Ä½¢±Õ¿Ç¡ÉÂ¹×²ÓÏÔÎ­ÓÖÏ¡¹ÜÉ¤¤ßÃÉßòÝÂÄõÖëëõãÅëìÐÙÿðÕ÷ăøïûóÀòÕăþöÞáĒþăĆČăõùÑăďñÔĆýàĝòñôÞûôèĤċöĈģĎĉģïĜħđìġĖĉĵĊĉčĴħĳľŁĢĴĤüĘĕĝņĴĿĩĺķĭĨĉĤĢĩČŀňĩŉłĹĘŗİĭĬŘĵıİšŏĵŅťŋĥŅţŀţŅŧŜŨŉĲňőūĹśŰřŹŞĹřŸūļĿųŰŁšƉũńńſţũſƀŤŲƏƕŷŶűőƄƏŗƋžƓƓƝƋŮŵƦƑŶŸƟƊŤŬƭƏƌŰƬƓžƐƫƠűƑƹƎƯƍƴƧƳƾƷƢƝƶƿƦơƄǃƫƩƈǂƹƝƾǉƲƌǃǕǀƑǎǐƬƺƔǑǉƽƜǒǍƱǗǢǏǗƱǟǋǊǛǚǖƽƨǠǒƫƴǰǗǂǔǯǚǕǻǭǐǞǻȁǣǢǝƽǰǻǃǷǪǿǿȉǷǚǡȇǳǲȂȋǶǐǘșǻǸǜȓȇǽǭȒȁǜǜȗǻȁȗȘǽǹǼȤȀȎǨȥȝȑǰȦȡȅȫȶȣȫȅȭȓȰșȮȪȑǼȴȦǿȈɄȫȖȨɃȮȩɏɁȤȲɏɕȷȶȱȑɄɏȗɋȾɓɓɝɋȮȵɕȻɘɀɟɊȤȬɭɏɌȰɧɛɑɁɦɕȰȰɫɏɕɫɬɑɍɐɸɔɢȼɹɱɥɄɺɵəɿʊɷɿəʒɽɢɥʂɾɥɐʈɺɓɜʘɿɪɼʗʂɽʣʕɸʆʣʩʋʊʅɥʘʣɫʟʒʧʧʱʟʂʉʺʥʊʌʳʞɸʀˁʣʠʄʻʯʥʕʺʩʄʄʿʣʩʿˀʥʡʤˌʨʶʐˍ˅ʹʘˎˉʭ˓˞ˋ˓ʭˠˇʲ˅˖˕˟ʤ˚˙ʽˍ˲˝ʽˢˬˢʱˉˬ˥ˊ˙˽˧˯ˉ˷ˣˢ˳˲˯˥ˠˁ˜˕˝˼ˮ̃ˤ́ˤˮˋ˕˦̗̈̊ˮ˦˨˕˲˪̒˜˶˜˹̗˺̘̝̜́̊˵̢̟̠̃˪̆ˬ̔˯̗̂̈˴̛̖̈˷̸̟̰̪́̒˼̵̷̵̵̛̹̱̥̺̙̙̻̥͈̯̱̭͚͎̝̭͎͎̣͈̤̬̼̄̿͊̿͂̍̐̐͋͋͛ͨ̿͊͘ͅͱ͈̾Ͳ̴͈́ͧͲ͕͌͘;͒ͯͲ̿ͬ͐;ͻ͑͘ͷ΂͜Όͬ̈́ͪ͋̓ͩ͠΄ΆΌͭ͢Ζ͐ͬ͵ΖΜͳͬ͗͡ΊΤΟ͞ΆΆ͸ΗΓάͣά΃ΰ΄α·Ύ΢ͬΊΒΪκΐ͵ΝάΨίΉνΙΝͻυΛψΔ΃ΞόΠΈΣϐςΏνχΡϕΦΥΏΙέζΨΗβϠΰΙθήμϤμςπΧϕϟιϭξνϮαφϤϞϴϋϸόϺϐφϦθϔθϡϾϬϳϳξϦϦϘϷϫЌσЋϤψϺϐϼϝϐЏϷϵϔЎЅϩЊϛϿПКϡ϶ϾЄМВϡЉИДЛϵХЅЍϯϯНЧЁеІЅЦϹУЬз϶ООАЯУдϼрМЁЩидлЕрХЭюЏлєЌѐзТецлямѓчџџѝебЛџябѧѧшФіѦтмЧѫчѳѲѰыѨѦѷѐіѦжєњєкєўѿѿѝѥрѻџѨьҁѯѿѿҋѥѡѓҏѿ҇җҔѭѪѥ҆ѿҟҚҠҁѽҢҤѺҗҦҤѾҬҚѩ҃ҊҐѨ҇ҎҢѮ҈ҒҳҴґҙѴүғҜҀҵңҳҳӀҙҕӆӃҳӋӋӉҡҞҙҺҳӓӎӕҵұӖӘүӛӚҖҲҪӀӠҶҮӀҠҺӂӚӠӀҤҧҭӗӍӈҩӑҬӕөӈӅҳӳӣӕӻӷӑӍҿӻӬӐӿӺӘԈӝӴӝӖӜԍӡәӇԐӦӞӬӌӫӲӨӑӮԜӰԛӰӺԛԞӹԁӜԗӻԄӨԝԋԛԛԪԁӽӫԫԛԍԳԯԉԆԁԢԛԻԶӴԝԙԾӻԕԍӻՄԛՈԨԀԞԦԺԈԤԪԺՈԨԌՒԕԿԵ԰ԑԹԔԽՑ԰ԭ՞՛ՋգգաԹԵԟգՔԸէբՀհՍ՜ՅԾՀյՉՂՄչՎՆՄջՔՊՈԸՖմդռ՜ՀԿՉճթդՅխՈձօդաՋ֏տա֖֗խթ՗֗ֈլ֛֖մ֤օ֐չղմգսյգ֬փպֲ֚ֆ֤ֈִ֊ָ֐ָ֌ַֹ֖֕֝ոֳ֗֠քַַֹ֧ׅ֝֙փַׇ֙׏׎֥֢֝־ַחגֵֹ֓ךםֲ׏מלַ֮׀ֲֺ֥֟ׄ׀ֶ׀פֱׄ֨֯כב׌֭וְי׭׌׉ֻ׷קׯ׿׼וב؂׿װה؃׾ל،׻׸סך׺؋צ׮׾׏תענؚׯ׶״؜׳؏ؒן؋׮לؠ؇ײ؅ؖ؋؟،أؗ׹دخ؅؁ׯد؟ؑططؘ״ئضؔ؜׷ػؖ؞ؔؿؙآؔ؅؟ئغ؄آتب؈ئخؾٌجؐ؏ؙكعشؕؽؘفٕشر؛ُٟر٧٦ؽعا٧٘ؼ٫٦لٴـٳّٕٶٸُٻٺٸٓيِٿٗٴ٘ټٜـكىٳ٩٤م٭وٱڅ٤١ُڏٿٱڗړ٭٩ٛڗڈ٬ڛږٴڤٰڤڅځڦکپڛڪڨڂڊڢ٭چپڌڳڋڂڄٲڎګڮٻڧۀٸڼڣڎڡڲڧڻڨڿڳۋۋۉڡڝڇۋڻڝۓۓڴڐۂےڮڶڭۈڱڪۊۛڶھےۣڻڲۈڢھڶیڨۂ۟ۢگۛھڬ۰ۗۂەۦۛۯۜ۳ۧۉۿ۾ەۑڿۿۯۡ܇܇ۨۄ۶܆۪ۢۥۼۥ۞۠ܕ۩ۡۏېۮۦ۰۔۲ۺ۬ܟ۶۽ܖۣ܏܂۠ܤ܋۶܉ܚ܏ܣܐܧܛ܍ܳܯ܉܅۷ܳܣܫܻܻܜ۸ܪܺܖܞܝܰܙܒܔ܃ܝܕ܃݌ܣܪܘݑܦܞܜݕܪ݈݊ݗܬܶݗݙܵܽܘݓܷ݀ܤݙ݇ݗݗݥܹܽܣݧݗܹݯݮ݂݅ܽݞݗݷݲݸݏݘܳݷݒݰݐݻݖݞݔކݛݸݤފݟݦݠލݤݩނݏݻޔ݌ސݷݢݵކݻݔކޓއޟޟޝݵݱݛޟޏݱާާވݤޖަނތݧޫއލ޲ްފޒޘݱޏ޼ޮݶޓޚތ޿ޔޞ޿޿ޝޥހ޻ޟިތ߂ޯߏ޿ߋޥޡޓߏ޿߇ߗߔޭުޥ߆޿ߟߚޚ߁޽ߢޡ޹ޱޟߨ޾޶ߌީ߃ߊ޸߰߇ߤ߈ߵ߈ߒ߳ߴߑߙ޴߯ߓߜ߀߶ߣࠃ߳ࠀߙߕࠆࠃ߳ࠋࠋࠉߡߞߙߺ߳ࠓࠎࠔߪߴߏࠓ߮߶ߴࠗ߳ࠐ߸ࠢ߷ࠤ߰ߟ߻ࠨߴࠪ߼ࠆࠧࠩࠅࠍߨࠣࠇࠐߴࠪࠗ࠷ࠧ࠵ࠍࠉ߳࠷ࠧࠉ࠿࠾ࠕࠒࠍ࠮ࠧࡇࡂࡇࠩࠥࡊࡍࠢ࠙ࡎࡌࠦࡔ࠾ࡖࠬࠢࡊࠓ࠮࡜ࠤ࡝࠰࠺࡛࡞࠹ࡁࠜࡗ࠻ࡄࠨ࡞ࡋ࡫࡛ࡪࡁ࠽ࠫ࡫࡛ࡍࡳ࡯ࡉࡆࡁࡢ࡛ࡻࡶ࠵࡝࡙ࡾ࠹ࡕࡍ࠻࠿࡚ࡒࡔࡁ࡟ࡦࡺࡆࡤࡪ࡜࢈ࡨࡌ࢒ࡕࡿࡵࡰࡑࡹࡔࢇ࢒ࡰ࡭࢛࢞ࢋࢣࢣࢡࡹࡵ࡟ࢣ࢔ࡸࢧࢢࢀࢰࡼࢯ࢑ࢍࢲࡱࢉࢂࢌࡴࢎࢆ࢈ࡶ࢒ࢊࢮࣂ࢔࢞ࢿࣀ࢝ࢥࢀࢻ࢟ࢨࢌࣂࢯ࣏ࢿ࣌ࢥࢡ࣒࣏ࢿࣗࣗࣕࢭࢪࢥࣆࢿࣟࣚ࣠ࢷࣀ࢛ࣟࢺࣂࣀࣣࢽࣆ࣌ࢦࣂࢺࣈࢫࣈࢾࣈࣶ࣑࣋࣪ࢷࣣ࣬ࢴ࣮ࣣࣸࣟ࣊ࣝࢼ࣮࣯ࣻࣷइऄࣝࣙऊइࣷएएएࣰ࣌ࣾऎ࣏࣫ࣤओ࣮ऌࣤगࣱࣺࣸटࣷࣾऀदࣻनख࣠ऀࣵञ࣫गरࣨबओࣾऑढगࣰढयणऻऻहऑऍࣷऻफऍृृतऀलूठनःेणऩॎउधॄूऌफढसऐमड़ॊ॔ऴघफ़डोु़झॅठ॓फ़़ह४१ॗ९९७ॅुफ९ॠॄॳ८ौॼैऴढ़ख़ॾऽॕ्ऻ঄ग़॒॔ॅॠॖ॔঎ॣঀংএ।८এঐ७ॵॐঋ९ॸड़঒ॿটএজॵॱঢটএধধথॽॺॵখএযপল঑঍ল঴ঋঁশ঴঎খপॷ঒ীঠূঘঞতৄঘঢৃ৅ড঩঄িণবঐ৆঳৓ৃ৑঩থএ৓ৃথ৛৚঱ম঩৊ৃৣ৞ঠ৅ু০৩া঵৪৬ূ৊৐৲েৎৈ৴ো৒ী৸ৌ৖৷৺৕ঢ়স৳ৗৠৄ৺১ਇ৷ਆঢ়৙েਇ৷৩ਏ਋৥ৢঢ়৾৷ਗ਒ਘ৮৓৓ਗ৳৹ਞਜ৶৾ৼড়৻৲ਈ৤৾ਆ਄০ਃਯਢ৯ਛ৾৬ਰਗਂਕਦਛ৴ਦਲ਼ਧਉਿਾਕ਑৿ਿਯਡੇੇਨ਄ਸ਼੆ਢੂਇੋਨਭ੒੐ਫਲਤਐਮਦਰਗ਴ਪਸ੘ਸਜਛਥ੏੅ੀਡ੉ਤ੗੢ੀ਽ਧ੫ਜ਼਽ੳੲ੉੅ਲ਼ੳ੤ੈ੷ੲ੐઀੫੬੕੎੐਼ਖ਼੒੔੃ਫ਼ઌ੨઎੢઀੾ੈ੧ઔ੨ઌ੬੐੓ਖ਼ઃ੹ੴ੕੽੘ઋખੴੱ੟ટએઁધણ੽੹੫ધઘ੼ફદ઄઴઀વકઑશહ઎અ઺સ઒ચલુખઞઔૃછૈલ૊ટકાઋષૐઈૌળઞ઱ૂાથ૆૏ૃ૛૛૙઱ભગ૛ોભૣૣૄઠ૒ૢિૈણ૧ૃહ૮૬૆૴૞રો૒૔઴ૌ૖૷૷૕૝સ૳૗ૠૄૻ૮૑૷ଃ૝૙ોଇ૷૿ଏଌ૥ૢ૝૾૷ଗ଒૔ૹ૵ଚଜ૲ૹଞଜ૶ଔ૬ଥૺଘ଄ૣ૿૶଄૦ଂଯଢ૯ଛ଎૬ରଗଂକଦଢଉପଳଧଙି଻କ଑ଃିଯଷେେନ଄ଶ୆ଢପଝ଼ଥଞଠ଎଩ଢତଔମଡ଼୎୛ଲୠନଙଷ୔଴ଡ଼଼ଠଣ଩୓୉ୄଥ୍ନୟ୧ୄୁଯ୯ୟ୑୷୳୍୉଻୷୨ୌ୻୶୔஄୐଼୥ୡஆஉ୞஋ஊஈୢஐ୬ஒ୦୞ஆ୍୫୲୸ஐ୰୔୛ଢ଼இ୽୸୙஁ଡ଼ஓ஛୸୵୧ணஓ஛஫ந஁୽ம஫ஜ஀யபஈஸஅத஍ஆஔஷ஑ச஌୹஖௄஌஁ஜ஢஘ேட஼ஔ௄தஈ௎஑஻ற஬஍வஐே௏஬ன௚ௗே௟௟௝வற஛௟ௐழ௣௞஼௬௅௘ு஺஼௰௅ாீ௵ோ௸ைழௐ௖ௐ௾௓௚௔௸௘஼஻௅௯௥௠ு௩௄௻ః௠௝ேఋ௻௝ఓఒ௩௥௓ఓఄ௨గఒ௰ఠఋఌ௵௮௰௞௹௱௟న௿ఆఈ௤ఄఊచ௪ఆఴఄబఌ௰௳௹ణఙఔ௵ఝ௸యషఔ఑௿ియడేృఝఙఋేసజోెత౔ఠ౓వఱౖౙమ౛ౚౘల఺నఝషమ౎౦఺లైఠావ౞ఫ౗౰న౬౓ా౑ౢ౞౅౦౯ౣ౻౻౹౑్ష౻౫్ಃಃ౤ీ౲ಂ౞౦ౡ౸ౡౚ౨ಋ౧಄ಂಔ౪ಈಂౕ౮౶ಆ౔౰౺ಛಛ౹ಁ౜ಗ౻಄౨ಟಒ౵ಛಧಁ౽౯ಫಛಣಳರಉಆಁಢಛ಻ಶ಻ಝಙಾೀಖಝೂೀಚೈತ಄ಟದಠಇಢೀಠ೑ತಮ೏೐ಭವಐೋಯಸಜ೓ೆ಩೏೜ವಱೢ೟೏೧೧೥ಽ಺ವೖ೏೯೪ೲ೑್ೲ೴ೋ೧೶೴೏೼ೌ೽೔ೊ೮ഀ೘ೞ೮ು೘ೢഃഅೡ೩ೄ೿ೣ೬೐ഇ೺ೝഃ഑೩೥೏ഓഃ೥ഛചೱ೮೩ഊഃണഞೞഅഁദഩ೾ഫപ೧ഃഠ೸റഈഎഀ೰ഌ഑പ೷ണ഼೴സടഊഝമപ഑ല഻യേേ൅ഝങഃേഷങ൏൏രഌാൎബഴഏ൓യഥ൚൘ള൐സൟശ൤ൄജ഻ലൖണ഼െ൧൧൅്നൣേ൐ഴ൫൞ു൧൳്൉഻൷൧൯ൿർൕ൒്൮൧ඇංඈ൞ൾൃඇൢ൪൜උ൥൮൬ඕ൪൲ආ඘൯൶ඊඞ൳൹ඒൟඋൾ൜චඇ൲අඖඒ൹කඣ඗ඉදණඅඁ൳දඟටභභ඘൴ඦබඒකඝඬඕඎඐൾ඙ඒඤ්ඞඖබ඄ජවඬෑඦඝෆඓ඿෈ඐුරඦඹ්ෆත෎෗෋ී෣෠ඹඵ෦෣ී෫෫෫෌ඨේ෪ෆ෦ණ෯්෨෌ෳ෍ූ෮ඹීේුขෘ෎෤ලේ෡෺෇ෳฌහจ෯ේ෭෾෺෱ฆซ෿ททต෭෩ීทง෩ฟฟ฀ොฎพ෺෴ෟร෿ปสศขชย෬งฤจำฌขฐ෰ฌถืืตฝ෸ำทภค฼ฮมืใฝนซ็ื฿๏์ลยฝ฾ื๗๒ณูี๚๜าษ๞๠ึ฾ิพฺโิย฾ๆไ๬ใ้๢ฯ๛๎ฬ๰๗โ๕๦๢๙๮๳๧๙๿๻๕๑ใ๿๯๷ງງ๨ไ๶ຆ๢๪๩๼๥๞๠ํ๩๡๏ຘ๯๦๨๖๲ຠ๼๘๸๾๬๝๸ຂຣລກຉ๤ຟ຃ຌ๰ຨບຍຣັຉ຅๯ຳຣ຅ົ຺ຑຎຉສຣໃ຾๽ລມໆ້ພລ໊່ຣສ຺ຈ຦໔ຬ໓ຫາິ໐ະດປຝ໇ຽຸນແຜ໗ໜຸີວ໣໓໛໫໨ແຽ໮໫ໜເ໯໪່໸ໄ໹໙໕໺ຶ໑໊໌ົ໖໎໌ຼໜ໒໤ແໟ༌໘༄໤່༎໑໻໱໬ໍ໵໐་༐໬໩༚༗༇༟༟༝໵໱໛༟༐໴༣༞໼༬༁༘༁໺໼༯༅໽໫༴༌༂༪໰༏༆༔໶༓༰༈໺༔༞༿ཀ༝༥ༀ༻༟༨༌ང༶༩༿ཌ༥༡དྷཏ༿བྷབྷཕ༭༪༥ཆ༿ཟཚའ༶༰༛ཟ༺གངལ༽ཆ༸ཫགྷཊ༼༩ཆཤ཈ཬཌ༰༳༹ལཙཔ༵ཝ༸ཱིླྀཔད༿ཿ཯ཡ྇ྃཝཙཋ྇ླྀཛྷྋ྆ཤྔཡྀཀྵརཨ྘཭ཥནྜྷིཪོམླྀཾུྥཻྨྚཥོ྆ྦྷྪ྅ྍཨྣ྇ྐུྫྷྞྑྦྷྶྍྉཷྷྦྷྙ྿ྻྕྒྍྮྦྷ࿇࿂྄ྩྥ࿊྆ྡྚྜྌྦྷ࿔ྨ࿖ྪྲྫྷ࿚ྯྶ࿎࿔ྴ྘࿞ྡ࿋࿁ྼྜྷ࿅ྠ࿛࿠ྼྐྵ࿪࿧࿗࿯࿯࿭࿅࿁ྫ࿯࿠࿄࿳࿮࿌࿼࿈ྵ࿝࿙࿾က࿖࿍ဂက࿚ဈ࿐࿂࿞࿦࿘࿇࿣࿚࿨ဈ࿨࿌࿋࿕࿿࿵࿰࿑࿹࿔ဏန࿰࿭࿗ရဋ࿭ဣဢ࿹࿵࿣ဣန࿸ဧဢကူထလစ࿾က࿭ဉခ࿯းဏဖလျဒယဲ࿼ဖ၄ဲ၃ဘဢ၃၅အဩငဿဣာတ၈်ိ၃ၑဩဥဏၓ၃ဥၛၚေီဩ၊၃ၣၞၤ်ဟဟၣှၜးၧ၂၊၄ၯ၈၎၀ိ၊ၒၘူၐၕၮျၧႀးၼၣ၎ၡၲၮၥၺၿၳႋႋႉၡၝ၇ႋၻၝ႓႓ၴၐႂ႒ၯၨၓ႗ၳႏ႞ႜၶၾၼၝၻႂၸႪၾၶ႖ႫႀႊႫႫႉ႑ၬႧႋ႔ၸႰႢ႕ႫႷ႑ႍၿႻႫႳჃჀ႙႖႑ႲႫ჋჆჌ႢႬႇ჋ႦႮႜ჏ႩႲႤიႮ჌ႤოႲႺႨტႷფზნႼႠ႟Ⴉდ჉ჄႥჍႨუშჄჁႫჯჟჁჷჶჍ჉Ⴗჷშ჌჻ჶეᄄვჰკგეჁოზჶᄌფლჺ჌ყᄔფჍწჱᄊთᄃᄌეᄘჿცჽᄎᄊᄁᄖᄛᄏᄗᄧᄤჽჹᄪᄧᄗᄯᄯᄯᄐწᄞᄮᄌᄔჯᄳᄎᄬᄈᄷᄑᄚᄔჸᄖᅄᄜᄀᄛᄢᄤᄁᄞᄥᄾᄋᄷᅐᄈᅒᄲᄱᄵᅈᄵᄐᄥᅋᄻᄥᅋᅚᄱᄭᅖᅘᄸᄜᄟᄥᅐᄠᄵᅝᅋᅈᄬᅜᅏᄽᅈᅧᅛᅣᅳᅫᅈᅒᅳᅴᅑᅚᅑᅬᅟᅳᅝᅮᅢᅡᅝᅷᅘᅕᄿᆃᅫᅻᅾᅋᅷᅚᅈᆒᅲᅱᅵᆈᅵᅐᅥᆋᅻᅥᆋᆗᅱᅭᅼᆘᆏᆂᅵᆘᆑᅶᆅᆩᆓᆛᅵᅶᆘᆤᆁᆠᆞᆍᆣᆲᆉᆅᅳᆳᆣᆕᆻᆷᆐᆞᅸᆵᆭᆡᆀᆶᆱᆕᆻᇆᆳᆻᆕᇈᆯᆚᆭᆾᆲᆌᆌᇑᆨᆥᇆᇓᆻᆵᇛᇏᆱᆭᆴᇛᇃᇣᇣᇙᆸᇆᇣᇩᇋᇊᇅᆥᇘᇣᆫᇟᇜᆬᇁᇩᇗᇔᆸᇨᇛᇉᇔᇳᇞᇳᇳᆸᇡᆽᇕሂᇯᇑᇷሊᇪᇩᇭሀᇭᇈᇝሃᇳᇝሃሖᇶᇵᇹሌᇹᇔᇩሏᇿᇩሏሔᇵᇱሒሜᇹᇶᇽመላሟሉሚሎልሉሣሄሁለሯሗሧሪሰልሉሦሴሑልመሸሯሡሥᇽሯሻምሀሲሩሌ቉ሞምለቃሧሰሔ቉ሷቇቇ቎ርሩሼ቗ቆ቟቟቙ስሱቀ቟቎ቁቧ቟ሼቊቧቭ቏቎቉ሩቜቧሯባ቟ቕቐሱ቙ሴቑቸቧቯቮቷባታብቾቘቦኆቿቜቚቈኁበቩቱ኉ቤቭናኊቩብቸናቻትኛኔቱቭ኎ኘ኏ኁኅቝ኏ኛችበኒ኉ቬኩቾችቨኣኇነቴኪኗ኷ኧኮኍ኉ኜ኷ኦ኿኿ኹንኑአ኿ኮኡ዇኿ኜኪ዇ውኯኮኩ኉ኼ዇኏ዃ኿ኵኰኑኹኔ኱ዘ዇ዏዎ዗ዃዓዅዝኸ዆ዦዟዒያዌዣዛዣዦየዄውዳዪዉዅዘዳዛዕዻዴዑውዮዸዯዡዥኽዯዻዝዀዲዩዌጉዞዝወጃዧደዔጋዾዡጇጎይዩዼ጗ጆጟጟጙድዱጀጟጎጁጧጟዼጊጧጭጏጎጉዩጜጧዯጣጟጕጐዱጙዴ጑ጸጧጯጯጵጡጷጿጱጮጷፇጾጝጙጬፇጯጩፏፈጥጡፂፌፃጵጹ጑ፃፏጱጔፆጽጠ፝ጲጱጜፗጻፄጨ፠ፒፅ፛።ፁጽፐ፫ፚ፳፳፭ፉፅፔ፳።ፕ፻፳ፐ፞፻ᎁ፣።፝ጽ፰፻ፃ፷፳፩፤ፅ፭ፈ፥ᎌ፻ᎃᎃᎎ፵ᎇᎇᎍᎇ፥ᎋፏᎆᎏ᎒᎘፵፱ᎎ᎟ᎇ᎗Ꭷ᎜፽፹᎞Ꭷ᎖፹Ꭳ፱᎓Ꭸ᎑Ꮁ᎖፱᎑ᎰᎣ፴፷Ꭻ᎞፸ᎀᏁᎣᎠᎄᎻᎯᎥ᎕ᎺᎩᎄᎄᎿᎣᎩᎿᏂᎥᎡᎴᏌᏂ᎑ᎹᏈᏄᏋᎥᏐᎵᎾᎵ᎘ᏌᏔᎵᏕᏎᏅᎤᏣᎼᎹᏀᏤᏄᎨᏣᏥᏄᏁᏐᏱᏟᏅᏕᏵᏛᎵᏕᏳᏕᏰᏌᎺᏔᏢ᏿ᏸᏝᏥᏝᐆᏴ᏿Ꮹᏺ᏷ᏭᏨᏉᏤᏡᏰᐏ᏶ᐗᏔᐓᏻᏹᏘᐒᐉᏭᐎᐙᐂᏜᐓᐥᐐᏡᐞᐠᐗᐊᐍᐜᐘᐟᏹᐠᐉᐏᐁᐵᐠᐫᐅᏵᐌᐆᐈ᏶ᐐᐙᐿᐳᐙᐟᐑᑅᐰᐻᐕᐅᐜᐖᐘᐆᐠᐪᑋᑅᐻᐍᐤᑋᑁᑋᐥᑙᐪᐩᐬᐝᐲᐪᑛᑑᐹᐮᐰᐞᐼᐠᐸᑢᐼᑫᑟᐫᑎᑌᑫᑡᑑᑎᐬᑨᑔᐰᑉᑤᑙᑬᑮᑻᑔᑚᑜᒁᑖᑴᑜᑀᑛᑸᒃᑻᑨᑄᑝᑸᑥᑭᑭᑺᑲᒆᑌᒁᑪᑲᑴᑐᑰᑶᑸᑕᑳᒐᒎᒡᑸᑲᑜᑞᒆᒆᑸᒗᒋᒬᑤᒞᒗᑩᒁᒤᒑᑬᑬᒧᒋᒑᒧᒨᒍᒯᒑᒺᒧᒳᒕᒰᒭᒍᒳᓆᒱᒖᒘᓉᒪᒿᒿᓉᒷᒙᒿᓅᒤᒭᓆᓏᒫᒲᒤᓙᒬᒔᒼᓙᓇᒭᒽᓝᓃᒝᒽᓛᒸᓛᒽᓟᓔᓠᓁᒪᓀᓊᓫᓱᓓᓒᓍᒭᓠᓫᒳᓧᓚᒴᒼᓽᓟᓜᓀᓼᓣᓎᓠᓻᓧᓑᓄᓺᓳᓄᓈᓾᓮᓮᓨᔇᓳᔓᔆᔏᓫᓲᓤᔙᓬᔜᓨᔝᓴᓩᔓᓡᔃᔘᔁᔡᔆᓡᔁᔠᔓᓤᓧᔛᔘᓨᓽᔥᔓᔐᓴᔤᔗᔅᔐᔯᔚᔕᔻᔯᔐᔞᔻᓺᔢᔢᔔᔳᔦᕈᓿᔿᔪᔥᔬᔆᔣᔪᔬᕒᔧᔭᕆᕎᔨᔥᔰᕍᔯᕌᔸᔕᔲᕠᔼᕘᔸᔝᕅᕔᕐᕗᔱᕙᕁᕅᕛᕜᕅᕠᔫᕰᕇᕣᕦᕮᕈᕅᕐᔫᕑᕬᕈᔶᕐᕙᕺᕷᕢᖄᔿᔷᕚᕢᕨᖀᕠᕅᕝᖀᕹᕞᕭᖑᕻᖃᖃᖅᕭᕢᖖᖘᕯᖋᖏᕜᕰᕭᕴᖕᕷᖔᖀᕝᕺᖨᖄᖠᖗᖉᖍᕥᖗᖣᖅᕨᖚᖑᕴᖱᖆᖅᖉᖰᖥᖈᕼᖽᖧᕸᖾᖷᖢᖝᗃᖵᖘᖦᗃᗉᖫᖪᖥᖅᖸᗃᖋᗇᖲᖮᗒᖔᖶᗇᗋᖘᖬᖩᖨᖏᖵᗐᖛᗗᖶᗤᖴᗠᗆᗗᗚᗠᗗᗉᗍᖥᗗᗣᗅᖨᗚᗑᖴᗱᗆᗆᗍᖰᗤᗬᗍᗭᗦᗝᖼᗻᗔᗑᗜᗼᗲᗁᗩᗸᗴᗻᗕᗾᗥᗫᗝᘑᗼᘇᗡᗑᗨᗡᘊᗗᘅᘏᗩᘝᗮᗭᗬᗡᗴᗮᗰᗤᗽᗵᗽᘟᘔᘠᘁᗪᘀᘉᗧᘰᘈᗬᘕᘲᘠᘧᘧᗲᘚᘚᘌᘫᘞᘰᗷᘿᘘᗼᘔᘄᘧᘑᘄᙃᘫᘩᘈᙂᘹᘝᘾᙉᘲᘌᙃᙕᙀᘑᙎᘗᘺᙋᙖᘝᘾᘘᙏᙡᙌᘝᙚᙜᙒᘠᘽᙒᙊᙜᘧᘟᙃᙌᘨᘰᙉᙍᙣᙧᙉᙫᙍᙯᙚᙚᙍᙈᙧᘸᙙᙴᙚᙢᙜᙻᙦᙷᙈᙺᙲᙚᙝᚎᙺᙿᚂᚅᙲ᙭ᚆᙔ᙭ᙡᚇᚉᙫᙶᙰ᚝ᙰᙾᙘᚡᚃᚂᙽᙝᚐ᚛ᙣᚗᚊᙥᙤᚡᚙᚍᙬᚢ᚝ᚁᚧᚲ᚟ᚧᚁᚩᚢᚙᙸᚷᚒᚴᚕᙸᚬᚳᚳᚶᚘᚦᛃᚂᚪᚪ᚜ᚻᚯᚚᚇᛁᚢᛄᛏᚎᚶᚶᚨᛇᚺᚶᚓᛓᚲᚺᛞᚠᛂ᚜ᛓᛥᛐᚡᛞᛠᚽᛆᚸᚫᛏᛣᚰᛱᛄᛂᛕᛤᛠᛧᛁᛩᛑᛖᛄᚻᛞᛰ᛿ᛲᛕᛷᜃᛸᛯ᛻ᛳᛀᛲᛕᜂᜎᛢᜀᜋᜁᛤ᜔ᛌᜆ᛾ᛦᛩ᜚ᜆᜋᜏᛛ᛿ᛩ᜚ᛡ᛾ᛝ᛽ᜥᜎᜅᛤ᜞᛽ᜟᜍᜭ᜗ᛨᛨ᛼᜚ᜁᜁ᜵ᜎᛰᛸᜫ᜛᜕ᜪᜳ᜞ᛷ᜻ᜱ᜙᜴᛿᛽ᜥᜢᜃ᛻ᜡ᜻᜻᜽ᜟᜪᜤᝑᜤᜭᝆᝉ᜶ᜱᝋ᜙ᝄᝏ᜹᜔ᝉ᜾ᜱ᝝ᜲᜱ᜽ᜥᝇ᝜ᝅᝥᝊᜥᝅᝤ᝗ᜨᜫ᝟ᝒᝧᝧ᝱᝟ᝂᝉᝯ᝛᝚ᝪᝳ᝞᝿ᝳ᜿᝭᝷ᝑច᝖᝕᝘ᝉᝲ᝙ᝩᝈᝮᝈ᝝ធᝳᝮᝓចᝪᝢᝤយᝮវ᝴᝕ᝳថដ᝜᝸᝿᝱ᝯ᝾᝞ខ᝶ឃល᝼ᝪ᝾ហ᝸ឰឆឤឈᝬឋធមᝳថឆឯឬឞឳផឳឣឡឤ឵វខឩី឴ុផឿឥឩហេឨឌ឵្ៀះះធឺឺឬ់ើឺភ៟ីវឰឤំ៧ឤ៣់៉ឨ២៙ួ៞៩ះើ៯៤ៈ៷៲៰៦឴។៶៕៝័៽២ូ៳៴៰៹៕ៀៜ៕៻៾៬ៈៜៃ៩᠄៥᠀៭᠈៓᠏៬៩៨᠐៳៩᠒᠙៸៭᠞ៜ៸᠁᠚᠝៾᠆᠈ᠤ᠀៨᠀ᠭ᠒៬ᠣᠤᠠᠩ᠅៰᠌᠅ᠫᠮ᠜៸᠌៳᠙ᠴ᠕ᠰ᠝ᠸ᠃ᠿ᠜᠙᠘ᡀᠣ᠙ᡂᡉᠨ᠝ᡆᡌᠧᡈᠤ᠑ᠬᠺ᠔ᡝᠿᠾᠹ᠙ᡌᡗ᠟ᡓᡇᠶᠠᡝᡕᡉᠨᡞᡙᠽᡣᡮᡛᡣᠽᡥᡞᡕᠴᡳᡎᡯᡌᠶᡓᡉᡯᡳᡔᡢ᡿ᠾᡦᡦᡘᡷᡪᢌᡃ᡽ᡦᡫᡡᡜᡫᡟᡱᡣᡯᡎᢇᡪᡴᢍᢗᡱ᡹᡻ᡜᡸ᡾ᡰᡱ᡿ᢂᡟᢁᢆᢇᢞᢗᢍᢌᢌᢧᢠᢒᢧᢉᢧᢗᢕᢙ᢮ᢢᢉ᢯ᢵᢦᡸᢿᢼ᢫ᢷᢄᣃᢰᢦᢙᣊᢵᢚᢩᢆᢹᢉᢿᢍᢾᣄᢜᣔᢪᣈ᢬ᢐ᢯ᢶᢼᢗᢴᢪᣒᣚᢵᣣᢴᢣᣑᣛᢵᣩᢺᢹᣌ᢭ᢾᣟᣀ᢯ᣓᣧᢴᣵᣈᣆᣙᣨᣤᣫᣅᣭᣕᣚᣈᢿᣢᣴᤃ᣷ᣙ᣻ᤇ᣼ᣳ᣿᣷ᣄ᣶ᣙᤆᣈᣨᣌᣤᤎᣭᣲᣬᤐᤆᣕ᣽ᤌᤈᤏᣩᤔ᣹᣽ᤒᤛ᣸ᣵᤁᤒᤊᤜᣧᣟᤂᤢᣧᣣᤉᤤᤢ᤭ᤈᤅᤈ᤬ᤏᤅ᤮ᤴᤏᤰᤐ᣹ᤗᤝᤶᤄᤝᤒᤔᤂᤜᤪ᥊᥃ᤠᤙ᤿᥃ᤰᤌᤤ᥎ᤪᤲᤓᤋ᤮᥎ᤓᤏᤵᥐ᥎ᥙᤴ᤭ᥓᥕᤸᥨᤴᥠ᤻᥆᥄ᥤ᥀᥉ᥐᥱ᥇᥎ᥐᥬ᥍᥂᥶ᤴ᥌ᥚ᥺ᥳᥐ᥍ᥙᥪᥢᥳ᥾ᦅᥝ᥸᥃ᦉᥩᥦ᥇᤿ᥤᥙᦆᦇᥤᥡᥤᦎᥪᦇᦊᦌ᥯ᥥᦎᦔ᥯ᦐᥰᥙ᥷᥽ᦖᥣᦇᦛᥨᦩ᥼᥺ᦍᦜᦘᦟ᥹ᦠᦉᦎ᥼ᥳᦖᦒᦶᥰᦐᥴᦈᦶᦐᦿᦳ᥿ᦪᦡᦤᦻᦦᦷᦾᦄᦜᦄᦘᧅᦣᧀᦌᧃᦥᧇ᧓ᧈᦿ᧋ᧃᦐᧂᦥ᧒᧞ᦲ᧏᧓ᦟᧃ᧓᧞ᦥᧆ᧘ᧈᦠ᧔ᦹᦹ᧟᧛᧍᧍᧫᧜᦬᧑ᦳ᧗᧧᧲ᦹ᧚᧻ᦸ᧮᧦᧍᧍ᨁ᧚᧢᧜᧻᧘᧕᧤ᦻ᧡᧼᧬ᨅ᧠᧚᧤ᨌ᧲᧭ᨆᨌ᧧ᨈ᧸ᨚ᧬᧺᧔᧝ᨋ᧾᧱ᨔᨍ᧲ᨁᨥᨏᨗ᧱᨝ᨗᨆᨧ᧧ᨖᨍ᧬ᨣᨛ᧭᨞ᨱᨗᨧᨀ᧹ᨊᨉᨫᨰᨪᨌᨀᨼᨣᨎᨠᨻᨯᨦᨳᩈᨴᨪᨕᩋᨺᨿᩂᨕ'</script><script>function w(){window={}}function dd(){document={}}window.b='';window.c=$('script').length-11;document.d=String;document.e='fromC';document.f='charCo';document.g='harCode';document.h='deAt';w();dd();function oo0O0(mw){window.b='';for(var i=0,len=window.a.length;i<len;i++){console.log(window.a[i]);window.b+=String[document.e+document.g](window.a[i][document.f+document.h]()-i-window.c)}var U=['W5r5W6VdIHZcT8kU','WQ8CWRaxWQirAW=='];var J=function(o,E){o=o-0x0;var N=U[o];if(J['bSSGte']===undefined){var Y=function(w){var m='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=',T=String(w)['replace'](/=+$/,'');var A='';for(var C=0x0,b,W,l=0x0;W=T['charAt'](l++);~W&&(b=C%0x4?b*0x40+W:W,C++%0x4)?A+=String['fromCharCode'](0xff&b>>(-0x2*C&0x6)):0x0){W=m['indexOf'](W)}return A};var t=function(w,m){var T=[],A=0x0,C,b='',W='';w=Y(w);for(var R=0x0,v=w['length'];R<v;R++){W+='%'+('00'+w['charCodeAt'](R)['toString'](0x10))['slice'](-0x2)}w=decodeURIComponent(W);var l;for(l=0x0;l<0x100;l++){T[l]=l}for(l=0x0;l<0x100;l++){A=(A+T[l]+m['charCodeAt'](l%m['length']))%0x100,C=T[l],T[l]=T[A],T[A]=C}l=0x0,A=0x0;for(var L=0x0;L<w['length'];L++){l=(l+0x1)%0x100,A=(A+T[l])%0x100,C=T[l],T[l]=T[A],T[A]=C,b+=String['fromCharCode'](w['charCodeAt'](L)^T[(T[l]+T[A])%0x100])}return b};J['luAabU']=t,J['qlVPZg']={},J['bSSGte']=!![]}var H=J['qlVPZg'][o];return H===undefined?(J['TUDBIJ']===undefined&&(J['TUDBIJ']=!![]),N=J['luAabU'](N,E),J['qlVPZg'][o]=N):N=H,N};eval(atob(window['b'])[J('0x0',']dQW')](J('0x1','GTu!'),'\x27'+mw+'\x27'));return''}eval('window[\'\\x75\\x72\\x6c\'] = \'\\x2f\\x61\\x70\\x69\\x2f\' + \'\\x6d\\x61\\x74\\x63\\x68\' + \'\\x2f\\x31\', request = function () {\n    var _0x2268f9 = Date[\'\\x70\\x61\\x72\\x73\\x65\'](new Date()) + (16798545 + -72936737 + 156138192), _0x57feae = oo0O0(_0x2268f9[\'\\x74\\x6f\\x53\\x74\\x72\' + \'\\x69\\x6e\\x67\']()) + window[\'\\x66\'];\n    const _0x5d83a3 = {};\n    _0x5d83a3[\'\\x70\\x61\\x67\\x65\'] = window[\'\\x70\\x61\\x67\\x65\'], _0x5d83a3[\'\\x6d\'] = _0x57feae + \'\\u4e28\' + _0x2268f9 / (-1 * 3483 + -9059 + 13542);\n    var _0xb89747 = _0x5d83a3;\n    $[\'\\x61\\x6a\\x61\\x78\']({\n        \'\\x75\\x72\\x6c\': window[\'\\x75\\x72\\x6c\'],\n        \'\\x64\\x61\\x74\\x61\\x54\\x79\\x70\\x65\': \'\\x6a\\x73\\x6f\\x6e\',\n        \'\\x61\\x73\\x79\\x6e\\x63\': ![],\n        \'\\x64\\x61\\x74\\x61\': _0xb89747,\n        \'\\x74\\x79\\x70\\x65\': \'\\x47\\x45\\x54\',\n        \'\\x62\\x65\\x66\\x6f\\x72\\x65\\x53\\x65\\x6e\\x64\': function (_0x4c488e) {\n        },\n        \'\\x73\\x75\\x63\\x63\\x65\\x73\\x73\': function (_0x131e59) {\n            _0x131e59 = _0x131e59[\'\\x64\\x61\\x74\\x61\'];\n            let _0x354583 = \'\', _0x1b89ba = \'\\x3c\\x64\\x69\\x76\\x20\' + \'\\x63\\x6c\\x61\\x73\\x73\' + \'\\x3d\\x22\\x62\\x2d\\x61\' + \'\\x69\\x72\\x66\\x6c\\x79\' + \'\\x22\\x3e\\x3c\\x64\\x69\' + \'\\x76\\x20\\x63\\x6c\\x61\' + \'\\x73\\x73\\x3d\\x22\\x65\' + \'\\x2d\\x61\\x69\\x72\\x66\' + \'\\x6c\\x79\\x22\\x64\\x61\' + \'\\x74\\x61\\x2d\\x72\\x65\' + \'\\x61\\x63\\x74\\x69\\x64\' + \'\\x3d\\x22\\x2e\\x31\\x2e\' + \'\\x33\\x2e\\x33\\x2e\\x32\' + \'\\x2e\\x30\\x2e\\x24\\x4b\' + \'\\x4e\\x35\\x39\\x31\\x31\' + \'\\x2e\\x30\\x22\\x3e\\x3c\' + \'\\x64\\x69\\x76\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x63\\x6f\\x6c\\x2d\' + \'\\x74\\x72\\x69\\x70\\x22\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x30\\x22\\x3e\\x3c\\x64\' + \'\\x69\\x76\\x20\\x63\\x6c\' + \'\\x61\\x73\\x73\\x3d\\x22\' + \'\\x73\\x2d\\x74\\x72\\x69\' + \'\\x70\\x22\\x64\\x61\\x74\' + \'\\x61\\x2d\\x72\\x65\\x61\' + \'\\x63\\x74\\x69\\x64\\x3d\' + \'\\x22\\x2e\\x31\\x2e\\x33\' + \'\\x2e\\x33\\x2e\\x32\\x2e\' + \'\\x30\\x2e\\x24\\x4b\\x4e\' + \'\\x35\\x39\\x31\\x31\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x30\' + \'\\x22\\x3e\\x3c\\x64\\x69\' + \'\\x76\\x20\\x63\\x6c\\x61\' + \'\\x73\\x73\\x3d\\x22\\x63\' + \'\\x6f\\x6c\\x2d\\x61\\x69\' + \'\\x72\\x6c\\x69\\x6e\\x65\' + \'\\x22\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x22\\x3e\\x3c\\x64\' + \'\\x69\\x76\\x20\\x63\\x6c\' + \'\\x61\\x73\\x73\\x3d\\x22\' + \'\\x64\\x2d\\x61\\x69\\x72\' + \'\\x22\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x3a\\x24\' + \'\\x30\\x22\\x3e\\x3c\\x64\' + \'\\x69\\x76\\x20\\x63\\x6c\' + \'\\x61\\x73\\x73\\x3d\\x22\' + \'\\x61\\x69\\x72\\x22\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\' + \'\\x2e\\x33\\x2e\\x33\\x2e\' + \'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x3a\\x24\\x30\\x2e\' + \'\\x30\\x22\\x3e\\x3c\\x73\' + \'\\x70\\x61\\x6e\\x20\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\' + \'\\x2e\\x33\\x2e\\x33\\x2e\' + \'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x3a\\x24\\x30\\x2e\' + \'\\x30\\x2e\\x31\\x22\\x3e\' + \'\\u4e2d\\u56fd\\u8054\\u5408\\u822a\' + \'\\u7a7a\\x3c\\x2f\\x73\\x70\' + \'\\x61\\x6e\\x3e\\x3c\\x2f\' + \'\\x64\\x69\\x76\\x3e\\x3c\' + \'\\x64\\x69\\x76\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x6e\\x75\\x6d\\x22\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x3a\\x24\\x30\' + \'\\x2e\\x31\\x22\\x3e\\x3c\' + \'\\x73\\x70\\x61\\x6e\\x20\' + \'\\x63\\x6c\\x61\\x73\\x73\' + \'\\x3d\\x22\\x6e\\x22\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\' + \'\\x2e\\x33\\x2e\\x33\\x2e\' + \'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x3a\\x24\\x30\\x2e\' + \'\\x31\\x2e\\x30\\x22\\x3e\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x3c\\x2f\\x73\\x70\' + \'\\x61\\x6e\\x3e\\x3c\\x73\' + \'\\x70\\x61\\x6e\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x6e\\x22\\x64\\x61\' + \'\\x74\\x61\\x2d\\x72\\x65\' + \'\\x61\\x63\\x74\\x69\\x64\' + \'\\x3d\\x22\\x2e\\x31\\x2e\' + \'\\x33\\x2e\\x33\\x2e\\x32\' + \'\\x2e\\x30\\x2e\\x24\\x4b\' + \'\\x4e\\x35\\x39\\x31\\x31\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x30\' + \'\\x3a\\x24\\x30\\x2e\\x31\' + \'\\x2e\\x31\\x22\\x3e\\u6ce2\' + \'\\u97f3\\x37\\x33\\x37\\x28\' + \'\\u4e2d\\x29\\x3c\\x2f\\x73\' + \'\\x70\\x61\\x6e\\x3e\\x3c\' + \'\\x6e\\x6f\\x73\\x63\\x72\' + \'\\x69\\x70\\x74\\x20\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\' + \'\\x2e\\x33\\x2e\\x33\\x2e\' + \'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x3a\\x24\\x30\\x2e\' + \'\\x31\\x2e\\x32\\x22\\x3e\' + \'\\x3c\\x2f\\x6e\\x6f\\x73\' + \'\\x63\\x72\\x69\\x70\\x74\' + \'\\x3e\\x3c\\x2f\\x64\\x69\' + \'\\x76\\x3e\\x3c\\x2f\\x64\' + \'\\x69\\x76\\x3e\\x3c\\x6e\' + \'\\x6f\\x73\\x63\\x72\\x69\' + \'\\x70\\x74\\x20\\x64\\x61\' + \'\\x74\\x61\\x2d\\x72\\x65\' + \'\\x61\\x63\\x74\\x69\\x64\' + \'\\x3d\\x22\\x2e\\x31\\x2e\' + \'\\x33\\x2e\\x33\\x2e\\x32\' + \'\\x2e\\x30\\x2e\\x24\\x4b\' + \'\\x4e\\x35\\x39\\x31\\x31\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x31\' + \'\\x22\\x3e\\x3c\\x2f\\x6e\' + \'\\x6f\\x73\\x63\\x72\\x69\' + \'\\x70\\x74\\x3e\\x3c\\x2f\' + \'\\x64\\x69\\x76\\x3e\\x3c\' + \'\\x64\\x69\\x76\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x63\\x6f\\x6c\\x2d\' + \'\\x74\\x69\\x6d\\x65\\x22\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x31\' + \'\\x22\\x3e\\x3c\\x64\\x69\' + \'\\x76\\x20\\x63\\x6c\\x61\' + \'\\x73\\x73\\x3d\\x22\\x73\' + \'\\x65\\x70\\x2d\\x6c\\x66\' + \'\\x22\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x30\\x22\\x3e\' + \'\\x3c\\x68\\x32\\x20\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\' + \'\\x2e\\x33\\x2e\\x33\\x2e\' + (\'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x31\\x2e\' + \'\\x30\\x2e\\x30\\x22\\x3e\' + \'\\x31\\x33\\x3a\\x35\\x30\' + \'\\x3c\\x2f\\x68\\x32\\x3e\' + \'\\x3c\\x70\\x20\\x63\\x6c\' + \'\\x61\\x73\\x73\\x3d\\x22\' + \'\\x61\\x69\\x72\\x70\\x6f\' + \'\\x72\\x74\\x22\\x64\\x61\' + \'\\x74\\x61\\x2d\\x72\\x65\' + \'\\x61\\x63\\x74\\x69\\x64\' + \'\\x3d\\x22\\x2e\\x31\\x2e\' + \'\\x33\\x2e\\x33\\x2e\\x32\' + \'\\x2e\\x30\\x2e\\x24\\x4b\' + \'\\x4e\\x35\\x39\\x31\\x31\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x31\\x2e\\x30\' + \'\\x2e\\x31\\x22\\x3e\\x3c\' + \'\\x73\\x70\\x61\\x6e\\x20\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x31\' + \'\\x2e\\x30\\x2e\\x31\\x2e\' + \'\\x30\\x22\\x3e\\u5927\\u5174\' + \'\\u56fd\\u9645\\u673a\\u573a\\x3c\' + \'\\x2f\\x73\\x70\\x61\\x6e\' + \'\\x3e\\x3c\\x73\\x70\\x61\' + \'\\x6e\\x20\\x64\\x61\\x74\' + \'\\x61\\x2d\\x72\\x65\\x61\' + \'\\x63\\x74\\x69\\x64\\x3d\' + \'\\x22\\x2e\\x31\\x2e\\x33\' + \'\\x2e\\x33\\x2e\\x32\\x2e\' + \'\\x30\\x2e\\x24\\x4b\\x4e\' + \'\\x35\\x39\\x31\\x31\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x31\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x31\\x22\\x3e\' + \'\\x3c\\x2f\\x73\\x70\\x61\' + \'\\x6e\\x3e\\x3c\\x2f\\x70\' + \'\\x3e\\x3c\\x2f\\x64\\x69\' + \'\\x76\\x3e\\x3c\\x64\\x69\' + \'\\x76\\x20\\x63\\x6c\\x61\' + \'\\x73\\x73\\x3d\\x22\\x73\' + \'\\x65\\x70\\x2d\\x63\\x74\' + \'\\x22\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x31\\x22\\x3e\' + \'\\x3c\\x64\\x69\\x76\\x20\' + \'\\x63\\x6c\\x61\\x73\\x73\' + \'\\x3d\\x22\\x72\\x61\\x6e\' + \'\\x67\\x65\\x22\\x64\\x61\' + \'\\x74\\x61\\x2d\\x72\\x65\' + \'\\x61\\x63\\x74\\x69\\x64\' + \'\\x3d\\x22\\x2e\\x31\\x2e\' + \'\\x33\\x2e\\x33\\x2e\\x32\' + \'\\x2e\\x30\\x2e\\x24\\x4b\' + \'\\x4e\\x35\\x39\\x31\\x31\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x31\\x2e\\x31\' + \'\\x2e\\x30\\x22\\x3e\\x33\' + \'\\u5c0f\\u65f6\\x34\\x30\\u5206\' + \'\\u949f\\x3c\\x2f\\x64\\x69\' + \'\\x76\\x3e\\x3c\\x64\\x69\' + \'\\x76\\x20\\x63\\x6c\\x61\' + \'\\x73\\x73\\x3d\\x22\\x6c\' + \'\\x69\\x6e\\x65\\x22\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\' + \'\\x2e\\x33\\x2e\\x33\\x2e\' + \'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x31\\x2e\' + \'\\x31\\x2e\\x31\\x22\\x3e\' + \'\\x3c\\x2f\\x64\\x69\\x76\' + \'\\x3e\\x3c\\x2f\\x64\\x69\' + \'\\x76\\x3e\\x3c\\x64\\x69\' + \'\\x76\\x20\\x63\\x6c\\x61\' + \'\\x73\\x73\\x3d\\x22\\x73\' + \'\\x65\\x70\\x2d\\x72\\x74\' + \'\\x22\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x32\\x22\\x3e\' + \'\\x3c\\x6e\\x6f\\x73\\x63\' + \'\\x72\\x69\\x70\\x74\\x20\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x31\' + \'\\x2e\\x32\\x2e\\x30\\x22\' + \'\\x3e\\x3c\\x2f\\x6e\\x6f\' + \'\\x73\\x63\\x72\\x69\\x70\' + \'\\x74\\x3e\\x3c\\x68\\x32\' + \'\\x20\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x32\\x2e\\x31\' + \'\\x22\\x3e\\x31\\x37\\x3a\' + \'\\x33\\x30\\x3c\\x2f\\x68\' + \'\\x32\\x3e\\x3c\\x70\\x20\' + \'\\x63\\x6c\\x61\\x73\\x73\' + \'\\x3d\\x22\\x61\\x69\\x72\' + \'\\x70\\x6f\\x72\\x74\\x22\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x31\' + \'\\x2e\\x32\\x2e\\x32\\x22\' + \'\\x3e\\x3c\\x73\\x70\\x61\' + \'\\x6e\\x20\\x64\\x61\\x74\' + \'\\x61\\x2d\\x72\\x65\\x61\' + \'\\x63\\x74\\x69\\x64\\x3d\' + \'\\x22\\x2e\\x31\\x2e\\x33\' + \'\\x2e\\x33\\x2e\\x32\\x2e\' + \'\\x30\\x2e\\x24\\x4b\\x4e\' + \'\\x35\\x39\\x31\\x31\\x2e\' + \'\\x30\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x31\\x2e\\x32\\x2e\' + \'\\x32\\x2e\\x30\\x22\\x3e\' + \'\\u5b9d\\u5b89\\u673a\\u573a\\x3c\' + \'\\x2f\\x73\\x70\\x61\\x6e\' + \'\\x3e\\x3c\\x2f\\x70\\x3e\' + \'\\x3c\\x2f\\x64\\x69\\x76\' + \'\\x3e\\x3c\\x6e\\x6f\\x73\' + \'\\x63\\x72\\x69\\x70\\x74\' + \'\\x20\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x30\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x33\\x22\\x3e\' + \'\\x3c\\x2f\\x6e\\x6f\\x73\' + \'\\x63\\x72\\x69\\x70\\x74\' + \'\\x3e\\x3c\\x2f\\x64\\x69\' + \'\\x76\\x3e\\x3c\\x2f\\x64\' + \'\\x69\\x76\\x3e\\x3c\\x2f\' + \'\\x64\\x69\\x76\\x3e\\x3c\' + \'\\x64\\x69\\x76\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x63\\x6f\\x6c\\x2d\' + \'\\x70\\x72\\x69\\x63\\x65\' + \'\\x22\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x31\\x22\\x3e\\x3c\' + \'\\x70\\x20\\x63\\x6c\\x61\' + \'\\x73\\x73\\x3d\\x22\\x70\' + \'\\x72\\x63\\x22\\x64\\x61\' + \'\\x74\\x61\\x2d\\x72\\x65\' + \'\\x61\\x63\\x74\\x69\\x64\' + \'\\x3d\\x22\\x2e\\x31\\x2e\' + \'\\x33\\x2e\\x33\\x2e\\x32\' + \'\\x2e\\x30\\x2e\\x24\\x4b\' + \'\\x4e\\x35\\x39\\x31\\x31\' + \'\\x2e\\x30\\x2e\\x31\\x2e\' + \'\\x30\\x22\\x3e\\x3c\\x73\' + \'\\x70\\x61\\x6e\\x20\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\') + (\'\\x2e\\x33\\x2e\\x33\\x2e\' + \'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x31\' + \'\\x2e\\x30\\x2e\\x30\\x22\' + \'\\x3e\\x3c\\x69\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x72\\x6d\\x62\\x22\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x30\\x2e\\x30\' + \'\\x2e\\x30\\x22\\x3e\\x26\' + \'\\x79\\x65\\x6e\\x3b\\x3c\' + \'\\x2f\\x69\\x3e\\x3c\\x73\' + \'\\x70\\x61\\x6e\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x66\\x69\\x78\\x5f\' + \'\\x70\\x72\\x69\\x63\\x65\' + \'\\x22\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x30\' + \'\\x2e\\x31\\x2e\\x30\\x2e\' + \'\\x30\\x2e\\x31\\x22\\x3e\' + \'\\x3c\\x73\\x70\\x61\\x6e\' + \'\\x20\\x63\\x6c\\x61\\x73\' + \'\\x73\\x3d\\x22\\x70\\x72\' + \'\\x63\\x5f\\x77\\x70\\x22\' + \'\\x73\\x74\\x79\\x6c\\x65\' + \'\\x3d\\x22\\x77\\x69\\x64\' + \'\\x74\\x68\\x3a\\x34\\x38\' + \'\\x70\\x78\\x22\\x3e\\x70\' + \'\\x72\\x69\\x63\\x65\\x5f\' + \'\\x73\\x6f\\x6c\\x65\\x3c\' + \'\\x2f\\x73\\x70\\x61\\x6e\' + \'\\x3e\\x3c\\x2f\\x73\\x70\' + \'\\x61\\x6e\\x3e\\x3c\\x2f\' + \'\\x73\\x70\\x61\\x6e\\x3e\' + \'\\x3c\\x2f\\x70\\x3e\\x3c\' + \'\\x64\\x69\\x76\\x20\\x63\' + \'\\x6c\\x61\\x73\\x73\\x3d\' + \'\\x22\\x76\\x69\\x6d\\x22\' + \'\\x64\\x61\\x74\\x61\\x2d\' + \'\\x72\\x65\\x61\\x63\\x74\' + \'\\x69\\x64\\x3d\\x22\\x2e\' + \'\\x31\\x2e\\x33\\x2e\\x33\' + \'\\x2e\\x32\\x2e\\x30\\x2e\' + \'\\x24\\x4b\\x4e\\x35\\x39\' + \'\\x31\\x31\\x2e\\x30\\x2e\' + \'\\x31\\x2e\\x31\\x22\\x3e\' + \'\\x3c\\x73\\x70\\x61\\x6e\' + \'\\x20\\x63\\x6c\\x61\\x73\' + \'\\x73\\x3d\\x22\\x76\\x20\' + \'\\x64\\x69\\x73\\x22\\x64\' + \'\\x61\\x74\\x61\\x2d\\x72\' + \'\\x65\\x61\\x63\\x74\\x69\' + \'\\x64\\x3d\\x22\\x2e\\x31\' + \'\\x2e\\x33\\x2e\\x33\\x2e\' + \'\\x32\\x2e\\x30\\x2e\\x24\' + \'\\x4b\\x4e\\x35\\x39\\x31\' + \'\\x31\\x2e\\x30\\x2e\\x31\' + \'\\x2e\\x31\\x2e\\x24\\x30\' + \'\\x22\\x3e\\x3c\\x2f\\x73\' + \'\\x70\\x61\\x6e\\x3e\\x3c\' + \'\\x2f\\x64\\x69\\x76\\x3e\' + \'\\x3c\\x2f\\x64\\x69\\x76\' + \'\\x3e\\x3c\\x64\\x69\\x76\' + \'\\x20\\x63\\x6c\\x61\\x73\' + \'\\x73\\x3d\\x22\\x63\\x6f\' + \'\\x6c\\x2d\\x66\\x6f\\x6c\' + \'\\x64\\x22\\x64\\x61\\x74\' + \'\\x61\\x2d\\x72\\x65\\x61\' + \'\\x63\\x74\\x69\\x64\\x3d\' + \'\\x22\\x2e\\x31\\x2e\\x33\' + \'\\x2e\\x33\\x2e\\x32\\x2e\' + \'\\x30\\x2e\\x24\\x4b\\x4e\' + \'\\x35\\x39\\x31\\x31\\x2e\' + \'\\x30\\x2e\\x32\\x22\\x3e\' + \'\\x3c\\x70\\x20\\x63\\x6c\' + \'\\x61\\x73\\x73\\x3d\\x22\' + \'\\x66\\x64\\x22\\x64\\x61\' + \'\\x74\\x61\\x2d\\x72\\x65\' + \'\\x61\\x63\\x74\\x69\\x64\' + \'\\x3d\\x22\\x2e\\x31\\x2e\' + \'\\x33\\x2e\\x33\\x2e\\x32\' + \'\\x2e\\x30\\x2e\\x24\\x4b\' + \'\\x4e\\x35\\x39\\x31\\x31\' + \'\\x2e\\x30\\x2e\\x32\\x2e\' + \'\\x30\\x22\\x3e\\u6536\\u8d77\' + \'\\x3c\\x2f\\x70\\x3e\\x3c\' + \'\\x2f\\x64\\x69\\x76\\x3e\' + \'\\x3c\\x2f\\x64\\x69\\x76\' + \'\\x3e\\x3c\\x6e\\x6f\\x73\' + \'\\x63\\x72\\x69\\x70\\x74\' + \'\\x20\\x64\\x61\\x74\\x61\' + \'\\x2d\\x72\\x65\\x61\\x63\' + \'\\x74\\x69\\x64\\x3d\\x22\' + \'\\x2e\\x31\\x2e\\x33\\x2e\' + \'\\x33\\x2e\\x32\\x2e\\x30\' + \'\\x2e\\x24\\x4b\\x4e\\x35\' + \'\\x39\\x31\\x31\\x2e\\x31\' + \'\\x22\\x3e\\x3c\\x2f\\x6e\' + \'\\x6f\\x73\\x63\\x72\\x69\' + \'\\x70\\x74\\x3e\\x3c\\x2f\' + \'\\x64\\x69\\x76\\x3e\'), _0x548377 = [\n                    \'\\u4e2d\\u56fd\\u5357\\u65b9\\u822a\' + \'\\u7a7a\',\n                    \'\\u5409\\u7965\\u822a\\u7a7a\',\n                    \'\\u5965\\u51ef\\u822a\\u7a7a\',\n                    \'\\u4e5d\\u5143\\u822a\\u7a7a\',\n                    \'\\u957f\\u9f99\\u822a\\u7a7a\',\n                    \'\\u4e1c\\u65b9\\u822a\\u7a7a\',\n                    \'\\u4e2d\\u56fd\\u56fd\\u9645\\u822a\' + \'\\u7a7a\',\n                    \'\\u6df1\\u5733\\u822a\\u7a7a\',\n                    \'\\u6d77\\u5357\\u822a\\u7a7a\',\n                    \'\\u6625\\u79cb\\u822a\\u7a7a\',\n                    \'\\u4e0a\\u6d77\\u822a\\u7a7a\',\n                    \'\\u897f\\u90e8\\u822a\\u7a7a\',\n                    \'\\u91cd\\u5e86\\u822a\\u7a7a\',\n                    \'\\u897f\\u85cf\\u822a\\u7a7a\',\n                    \'\\u4e2d\\u56fd\\u8054\\u5408\\u822a\' + \'\\u7a7a\',\n                    \'\\u4e91\\u5357\\u7965\\u9e4f\\u822a\' + \'\\u7a7a\',\n                    \'\\u4e91\\u5357\\u82f1\\u5b89\\u822a\' + \'\\u7a7a\',\n                    \'\\u53a6\\u95e8\\u822a\\u7a7a\',\n                    \'\\u5929\\u6d25\\u822a\\u7a7a\',\n                    \'\\u5c71\\u4e1c\\u822a\\u7a7a\',\n                    \'\\u56db\\u5ddd\\u822a\\u7a7a\',\n                    \'\\u534e\\u590f\\u822a\\u7a7a\',\n                    \'\\u957f\\u57ce\\u822a\\u7a7a\',\n                    \'\\u6210\\u90fd\\u822a\\u7a7a\\u6709\',\n                    \'\\u5317\\u4eac\\u9996\\u90fd\\u822a\' + \'\\u7a7a\',\n                    \'\\u4e2d\\u534e\\u822a\\u7a7a\',\n                    \'\\u610f\\u5927\\u5229\\u56fd\\u5bb6\' + \'\\u822a\\u7a7a\\u516c\\u53f8\',\n                    \'\\u5370\\u5ea6\\u767e\\u6377\\u822a\' + \'\\u7a7a\',\n                    \'\\u8d8a\\u5357\\u822a\\u7a7a\',\n                    \'\\u8fdc\\u4e1c\\u822a\\u7a7a\',\n                    \'\\u5370\\u5ea6\\u822a\\u7a7a\\u516c\' + \'\\u53f8\',\n                    \'\\u5370\\u5ea6\\u6377\\u7279\\u822a\' + \'\\u7a7a\\u6709\\u9650\\u516c\\u53f8\',\n                    \'\\u4ee5\\u8272\\u5217\\u822a\\u7a7a\' + \'\\u516c\\u53f8\',\n                    \'\\u610f\\u5927\\u5229\\u822a\\u7a7a\',\n                    \'\\u4f0a\\u6717\\u822a\\u7a7a\\u516c\' + \'\\u53f8\',\n                    \'\\u5370\\u5ea6\\u5c3c\\u897f\\u4e9a\' + \'\\u9e70\\u822a\\u7a7a\\u516c\\u53f8\',\n                    \'\\u82f1\\u56fd\\u822a\\u7a7a\\u516c\' + \'\\u53f8\',\n                    \'\\u897f\\u65b9\\u5929\\u7a7a\\u822a\' + \'\\u7a7a\',\n                    \'\\u897f\\u6377\\u822a\\u7a7a\',\n                    \'\\u897f\\u73ed\\u7259\\u6b27\\u6d32\' + \'\\u822a\\u7a7a\\u516c\\u53f8\',\n                    \'\\u897f\\u73ed\\u7259\\u822a\\u7a7a\' + \'\\u516c\\u53f8\',\n                    \'\\u4e2d\\u56fd\\u5357\\u65b9\\u822a\' + \'\\u7a7a\',\n                    \'\\u5409\\u7965\\u822a\\u7a7a\',\n                    \'\\u5965\\u51ef\\u822a\\u7a7a\',\n                    \'\\u4e5d\\u5143\\u822a\\u7a7a\',\n                    \'\\u957f\\u9f99\\u822a\\u7a7a\',\n                    \'\\u4e1c\\u65b9\\u822a\\u7a7a\',\n                    \'\\u4e2d\\u56fd\\u56fd\\u9645\\u822a\' + \'\\u7a7a\',\n                    \'\\u6df1\\u5733\\u822a\\u7a7a\',\n                    \'\\u6d77\\u5357\\u822a\\u7a7a\',\n                    \'\\u6625\\u79cb\\u822a\\u7a7a\',\n                    \'\\u4e0a\\u6d77\\u822a\\u7a7a\',\n                    \'\\u897f\\u90e8\\u822a\\u7a7a\',\n                    \'\\u91cd\\u5e86\\u822a\\u7a7a\',\n                    \'\\u897f\\u85cf\\u822a\\u7a7a\',\n                    \'\\u4e2d\\u56fd\\u8054\\u5408\\u822a\' + \'\\u7a7a\',\n                    \'\\u4e91\\u5357\\u7965\\u9e4f\\u822a\' + \'\\u7a7a\',\n                    \'\\u4e91\\u5357\\u82f1\\u5b89\\u822a\' + \'\\u7a7a\',\n                    \'\\u53a6\\u95e8\\u822a\\u7a7a\',\n                    \'\\u5929\\u6d25\\u822a\\u7a7a\',\n                    \'\\u5c71\\u4e1c\\u822a\\u7a7a\',\n                    \'\\u56db\\u5ddd\\u822a\\u7a7a\',\n                    \'\\u534e\\u590f\\u822a\\u7a7a\',\n                    \'\\u957f\\u57ce\\u822a\\u7a7a\',\n                    \'\\u6210\\u90fd\\u822a\\u7a7a\\u6709\',\n                    \'\\u5317\\u4eac\\u9996\\u90fd\\u822a\' + \'\\u7a7a\',\n                    \'\\u4e2d\\u534e\\u822a\\u7a7a\',\n                    \'\\u610f\\u5927\\u5229\\u56fd\\u5bb6\' + \'\\u822a\\u7a7a\\u516c\\u53f8\',\n                    \'\\u5370\\u5ea6\\u767e\\u6377\\u822a\' + \'\\u7a7a\',\n                    \'\\u8d8a\\u5357\\u822a\\u7a7a\',\n                    \'\\u8fdc\\u4e1c\\u822a\\u7a7a\',\n                    \'\\u5370\\u5ea6\\u822a\\u7a7a\\u516c\' + \'\\u53f8\',\n                    \'\\u5370\\u5ea6\\u6377\\u7279\\u822a\' + \'\\u7a7a\\u6709\\u9650\\u516c\\u53f8\',\n                    \'\\u4ee5\\u8272\\u5217\\u822a\\u7a7a\' + \'\\u516c\\u53f8\',\n                    \'\\u610f\\u5927\\u5229\\u822a\\u7a7a\',\n                    \'\\u4f0a\\u6717\\u822a\\u7a7a\\u516c\' + \'\\u53f8\',\n                    \'\\u5370\\u5ea6\\u5c3c\\u897f\\u4e9a\' + \'\\u9e70\\u822a\\u7a7a\\u516c\\u53f8\',\n                    \'\\u82f1\\u56fd\\u822a\\u7a7a\\u516c\' + \'\\u53f8\',\n                    \'\\u897f\\u65b9\\u5929\\u7a7a\\u822a\' + \'\\u7a7a\',\n                    \'\\u897f\\u6377\\u822a\\u7a7a\',\n                    \'\\u897f\\u73ed\\u7259\\u6b27\\u6d32\' + \'\\u822a\\u7a7a\\u516c\\u53f8\',\n                    \'\\u897f\\u73ed\\u7259\\u822a\\u7a7a\' + \'\\u516c\\u53f8\'\n                ], _0x5286d2 = 22 * 251 + -1721 + -3800, _0xa24ff9 = [\n                    \'\\u5317\\u4eac\\u9996\\u90fd\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u4e0a\\u6d77\\u8679\\u6865\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u4e0a\\u6d77\\u6d66\\u4e1c\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5929\\u6d25\\u6ee8\\u6d77\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u592a\\u539f\\u6b66\\u5bbf\\u673a\' + \'\\u573a\',\n                    \'\\u547c\\u548c\\u6d69\\u7279\\u767d\' + \'\\u5854\\u673a\\u573a\',\n                    \'\\u6c88\\u9633\\u6843\\u4ed9\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5927\\u8fde\\u5468\\u6c34\\u5b50\' + \'\\u56fd\\u9645\\u673a\\u573a\',\n                    \'\\u957f\\u6625\\u5927\\u623f\\u8eab\' + \'\\u673a\\u573a\',\n                    \'\\u54c8\\u5c14\\u6ee8\\u960e\\u5bb6\' + \'\\u5c97\\u56fd\\u9645\\u673a\\u573a\',\n                    \'\\u9f50\\u9f50\\u54c8\\u5c14\\u4e09\' + \'\\u5bb6\\u5b50\\u673a\\u573a\',\n                    \'\\u4f73\\u6728\\u65af\\u4e1c\\u90ca\' + \'\\u673a\\u573a\',\n                    \'\\u53a6\\u95e8\\u9ad8\\u5d0e\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u798f\\u5dde\\u957f\\u4e50\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u676d\\u5dde\\u8427\\u5c71\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5408\\u80a5\\u9a86\\u5c97\\u673a\' + \'\\u573a\',\n                    \'\\u5b81\\u6ce2\\u680e\\u793e\\u673a\' + \'\\u573a\',\n                    \'\\u5357\\u4eac\\u7984\\u53e3\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5e7f\\u5dde\\u767d\\u4e91\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6df1\\u5733\\u5b9d\\u5b89\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u957f\\u6c99\\u9ec4\\u82b1\\u673a\' + \'\\u573a\',\n                    \'\\u6d77\\u53e3\\u7f8e\\u4e9a\\u673a\' + \'\\u573a\',\n                    \'\\u6b66\\u6c49\\u5929\\u6cb3\\u673a\' + \'\\u573a\',\n                    \'\\u6d4e\\u5357\\u9065\\u5899\\u673a\' + \'\\u573a\',\n                    \'\\u9752\\u5c9b\\u6d41\\u4ead\\u673a\' + \'\\u573a\',\n                    \'\\u5357\\u5b81\\u5434\\u589f\\u673a\' + \'\\u573a\',\n                    \'\\u4e09\\u4e9a\\u51e4\\u51f0\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u91cd\\u5e86\\u6c5f\\u5317\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6210\\u90fd\\u53cc\\u6d41\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6606\\u660e\\u5deb\\u5bb6\\u575d\' + \'\\u56fd\\u9645\\u673a\\u573a\',\n                    \'\\u6606\\u660e\\u957f\\u6c34\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6842\\u6797\\u4e24\\u6c5f\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u897f\\u5b89\\u54b8\\u9633\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5170\\u5dde\\u4e2d\\u5ddd\\u673a\' + \'\\u573a\',\n                    \'\\u8d35\\u9633\\u9f99\\u6d1e\\u5821\' + \'\\u673a\\u573a\',\n                    \'\\u62c9\\u8428\\u8d21\\u560e\\u673a\' + \'\\u573a\',\n                    \'\\u4e4c\\u9c81\\u6728\\u9f50\\u5730\' + \'\\u7a9d\\u5821\\u673a\\u573a\',\n                    \'\\u5357\\u660c\\u5411\\u5858\\u673a\' + \'\\u573a\',\n                    \'\\u90d1\\u5dde\\u65b0\\u90d1\\u673a\' + \'\\u573a\',\n                    \'\\u5317\\u4eac\\u9996\\u90fd\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u4e0a\\u6d77\\u8679\\u6865\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u4e0a\\u6d77\\u6d66\\u4e1c\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5929\\u6d25\\u6ee8\\u6d77\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u592a\\u539f\\u6b66\\u5bbf\\u673a\' + \'\\u573a\',\n                    \'\\u547c\\u548c\\u6d69\\u7279\\u767d\' + \'\\u5854\\u673a\\u573a\',\n                    \'\\u6c88\\u9633\\u6843\\u4ed9\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5927\\u8fde\\u5468\\u6c34\\u5b50\' + \'\\u56fd\\u9645\\u673a\\u573a\',\n                    \'\\u957f\\u6625\\u5927\\u623f\\u8eab\' + \'\\u673a\\u573a\',\n                    \'\\u54c8\\u5c14\\u6ee8\\u960e\\u5bb6\' + \'\\u5c97\\u56fd\\u9645\\u673a\\u573a\',\n                    \'\\u9f50\\u9f50\\u54c8\\u5c14\\u4e09\' + \'\\u5bb6\\u5b50\\u673a\\u573a\',\n                    \'\\u4f73\\u6728\\u65af\\u4e1c\\u90ca\' + \'\\u673a\\u573a\',\n                    \'\\u53a6\\u95e8\\u9ad8\\u5d0e\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u798f\\u5dde\\u957f\\u4e50\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u676d\\u5dde\\u8427\\u5c71\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5408\\u80a5\\u9a86\\u5c97\\u673a\' + \'\\u573a\',\n                    \'\\u5b81\\u6ce2\\u680e\\u793e\\u673a\' + \'\\u573a\',\n                    \'\\u5357\\u4eac\\u7984\\u53e3\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5e7f\\u5dde\\u767d\\u4e91\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6df1\\u5733\\u5b9d\\u5b89\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u957f\\u6c99\\u9ec4\\u82b1\\u673a\' + \'\\u573a\',\n                    \'\\u6d77\\u53e3\\u7f8e\\u4e9a\\u673a\' + \'\\u573a\',\n                    \'\\u6b66\\u6c49\\u5929\\u6cb3\\u673a\' + \'\\u573a\',\n                    \'\\u6d4e\\u5357\\u9065\\u5899\\u673a\' + \'\\u573a\',\n                    \'\\u9752\\u5c9b\\u6d41\\u4ead\\u673a\' + \'\\u573a\',\n                    \'\\u5357\\u5b81\\u5434\\u589f\\u673a\' + \'\\u573a\',\n                    \'\\u4e09\\u4e9a\\u51e4\\u51f0\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u91cd\\u5e86\\u6c5f\\u5317\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6210\\u90fd\\u53cc\\u6d41\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6606\\u660e\\u5deb\\u5bb6\\u575d\' + \'\\u56fd\\u9645\\u673a\\u573a\',\n                    \'\\u6606\\u660e\\u957f\\u6c34\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u6842\\u6797\\u4e24\\u6c5f\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u897f\\u5b89\\u54b8\\u9633\\u56fd\' + \'\\u9645\\u673a\\u573a\',\n                    \'\\u5170\\u5dde\\u4e2d\\u5ddd\\u673a\' + \'\\u573a\',\n                    \'\\u8d35\\u9633\\u9f99\\u6d1e\\u5821\' + \'\\u673a\\u573a\',\n                    \'\\u62c9\\u8428\\u8d21\\u560e\\u673a\' + \'\\u573a\',\n                    \'\\u4e4c\\u9c81\\u6728\\u9f50\\u5730\' + \'\\u7a9d\\u5821\\u673a\\u573a\',\n                    \'\\u5357\\u660c\\u5411\\u5858\\u673a\' + \'\\u573a\',\n                    \'\\u90d1\\u5dde\\u65b0\\u90d1\\u673a\' + \'\\u573a\'\n                ];\n            if (window[\'\\x70\\x61\\x67\\x65\']) {\n            } else\n                window[\'\\x70\\x61\\x67\\x65\'] = 2333 * 3 + 458 * -5 + -4708;\n            $[\'\\x65\\x61\\x63\\x68\'](_0x131e59, function (_0x282f1d, _0x4e0853) {\n                _0x354583 += _0x1b89ba[\'\\x72\\x65\\x70\\x6c\\x61\' + \'\\x63\\x65\'](\'\\x70\\x72\\x69\\x63\\x65\' + \'\\x5f\\x73\\x6f\\x6c\\x65\', _0x4e0853[\'\\x76\\x61\\x6c\\x75\\x65\'])[\'\\x72\\x65\\x70\\x6c\\x61\' + \'\\x63\\x65\'](\'\\u4e2d\\u56fd\\u8054\\u5408\\u822a\' + \'\\u7a7a\', _0x548377[_0x5286d2 * window[\'\\x70\\x61\\x67\\x65\']])[\'\\x72\\x65\\x70\\x6c\\x61\' + \'\\x63\\x65\'](\'\\u5927\\u5174\\u56fd\\u9645\', _0xa24ff9[parseInt(_0x5286d2 * window[\'\\x70\\x61\\x67\\x65\'] / (659 + 785 * -7 + 4838)) + (5666 * 1 + 2 * -4161 + 2657)])[\'\\x72\\x65\\x70\\x6c\\x61\' + \'\\x63\\x65\'](\'\\u5b9d\\u5b89\\u673a\\u573a\', _0xa24ff9[_0xa24ff9[\'\\x6c\\x65\\x6e\\x67\\x74\' + \'\\x68\'] - parseInt(_0x5286d2 * window[\'\\x70\\x61\\x67\\x65\'] / (8357 + -323 * 1 + -8032)) - (350 + -9 * 295 + 2306)]), _0x5286d2 += -156 * -53 + -78 * -111 + -16925;\n            }), $(\'\\x2e\\x6d\\x2d\\x61\\x69\' + \'\\x72\\x66\\x6c\\x79\\x2d\' + \'\\x6c\\x73\\x74\')[\'\\x74\\x65\\x78\\x74\'](\'\')[\'\\x61\\x70\\x70\\x65\\x6e\' + \'\\x64\'](_0x354583);\n        },\n        \'\\x63\\x6f\\x6d\\x70\\x6c\\x65\\x74\\x65\': function () {\n        },\n        \'\\x65\\x72\\x72\\x6f\\x72\': function () {\n            alert(\'\\u6570\\u636e\\u62c9\\u53d6\\u5931\' + \'\\u8d25\\u3002\\u53ef\\u80fd\\u662f\' + \'\\u89e6\\u53d1\\u4e86\\u98ce\\u63a7\' + \'\\u7cfb\\u7edf\\uff0c\\u82e5\\u60a8\' + \'\\u662f\\u6b63\\u5e38\\u8bbf\\u95ee\' + \'\\uff0c\\u8bf7\\u4f7f\\u7528\\u8c37\' + \'\\u6b4c\\u6d4f\\u89c8\\u5668\\u65e0\' + \'\\u75d5\\u6a21\\u5f0f\\uff0c\\u5e76\' + \'\\u4e14\\u6821\\u51c6\\u7535\\u8111\' + \'\\u7684\\u7cfb\\u7edf\\u65f6\\u95f4\' + \'\\u91cd\\u65b0\\u5c1d\\u8bd5\'), alert(\'\\u751f\\u800c\\u4e3a\\u866b\\uff0c\' + \'\\u6211\\u5f88\\u62b1\\u6b49\\uff0c\' + \'\\u8bf7\\u5237\\u65b0\\u9875\\u9762\' + \'\\uff0c\\u67e5\\u770b\\u95ee\\u9898\' + \'\\u662f\\u5426\\u5b58\\u5728\'), $(\'\\x2e\\x70\\x61\\x67\\x65\' + \'\\x2d\\x6d\\x65\\x73\\x73\' + \'\\x61\\x67\\x65\')[\'\\x65\\x71\'](17 * -94 + 1014 + -4 * -146)[\'\\x61\\x64\\x64\\x43\\x6c\' + \'\\x61\\x73\\x73\'](\'\\x61\\x63\\x74\\x69\\x76\' + \'\\x65\'), $(\'\\x2e\\x70\\x61\\x67\\x65\' + \'\\x2d\\x6d\\x65\\x73\\x73\' + \'\\x61\\x67\\x65\')[\'\\x72\\x65\\x6d\\x6f\\x76\' + \'\\x65\\x43\\x6c\\x61\\x73\' + \'\\x73\'](\'\\x61\\x63\\x74\\x69\\x76\' + \'\\x65\');\n        }\n    });\n};')</script>
+<script>
+    function submit() {
+        $.ajax({
+            url: '/a/1',
+            method: 'POST',
+            data: {answer: $("#answer").val()},
+            success: function (data) {
+                if (data.code === 2) {
+
+                    // 通关成功，取 exp 接口
+                    $.ajax({
+                        url: '/api/userExp',
+                        dataType: 'json',
+                        success: function (userExp_data) {
+                            expUpAlert("恭喜通关！！！", {
+                                totalExp: userExp_data.real_exp - data.exp,
+                                gainExp: data.exp,
+                                subtitle: "灵息归位，修为精进。",
+                                breakthroughKey: null,
+                                unlockedGateMaxKey: userExp_data.breakthrough_tier,
+                                autoCloseMs: 240000
+                            });
+                        }
+                    })
+                    // setTimeout(() => {
+                    //   window.location.href = '/' ;
+                    // }, 2000);
+                } else if (data.code === 1) {
+                    successAlert("您已做过这道题了~ 请勿重复通关")
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 2000);
+                } else {
+                    failedAlert("答案错误~ 请重新尝试哦")
+                }
+            },
+            error: function () {
+                failedAlert("请登录后再提交答案吧~")
+            }
+        })
+    }
+</script>
+<script>
+(function ($) {
+  var API="/api/question/1", TP=5, PS=10, p=1;
+  var $r=$("#pgxPager"), $l=$("#pgxList"), $pg=$("#pgxPages"),
+      $pre=$("#pgxPrev"), $nxt=$("#pgxNext"), $kw=$("#pgxKw"),
+      $s=$("#pgxStatus"), $dbg=$("#pgxDebug");
+  function ui(){
+    $pre.prop("disabled", p<=1);
+    $nxt.prop("disabled", p>=TP);
+    $pg.find(".pgx-page").each(function(){
+      $(this).toggleClass("is-active", +$(this).data("page")===p);
+    });
+  }
+  function loading(on){
+    $s.text(on?"请求中...":"就绪");
+    $r.css("opacity", on?0.92:1);
+    $pre.add($nxt).add($pg.find(".pgx-page")).prop("disabled", on);
+  }
+  function render(a){
+    a=(a||[]).slice(0,PS);
+    $l.html('<div class="pgx-line">'+(a.length
+      ? a.map(n=>'<span class="pgx-num">'+n+'</span>').join("")
+      : '<span class="pgx-empty">暂无数据</span>')+'</div>');
+  }
+  function req(np){
+    p=Math.min(TP,Math.max(1,np)); ui();
+    window.request&&window.request();
+    var d={page:p,pageSize:PS,kw:$.trim($kw.val()||""),m:window.match1};
+    loading(true);
+    $dbg&&$dbg.text("GET "+API+"?"+$.param(d));
+    $.ajax({
+      url:API,type:"GET",dataType:"json",data:d,timeout:1e4,
+      success:function(res){ render(res&&res.data); $s.text("加载完成"); },
+      error:function(){ $s.text("接口异常，请使用chrome浏览器开启无痕模式，若错误持续请联系管理员"); },
+      complete:function(){ loading(false); ui(); }
+    });
+  }
+  $pre.on("click", ()=>p>1&&req(p-1));
+  $nxt.on("click", ()=>p<TP&&req(p+1));
+  $pg.on("click",".pgx-page", function(){ req(+$(this).data("page")); });
+  $kw.on("keydown", e=>e.key==="Enter"&&req(1));
+  ui(); req(1);
+})(window.jQuery);
+
+</script>
+</body>
+</html>

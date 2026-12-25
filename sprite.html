@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四题 雪碧图、样式干扰 - 猿人学爬虫逆向练习平台</title>
+    <link rel="stylesheet" href="/static/new_match/css/home.css?v=20260914">
+<link rel="stylesheet" href="/static/new_match/css/index.css">
+<link rel="stylesheet" href="/static/new_match/css/question.css">
+<link rel="stylesheet" href="/static/new_match/css/common.css">
+<script src="/static/new_match/jquery/jquery.js"></script>
+<script src="/static/new_match/alert.js"></script>
+<link rel="stylesheet" href="/static/new_match/modallayer/modallayer.min.css">
+<script src="/static/new_match/modallayer/modallayer-ie.min.js"></script>
+<script src="/static/new_match/js/tierStyleMap.js"></script>
+<script src="/static/new_match/js/expUp.js"></script>
+<script>
+    var _hmt = _hmt || [];
+    (function() {
+        var params = new URLSearchParams(location.search);
+        var ch = params.get('u');
+        if (ch) {
+          _hmt.push(['_setCustomVar', 1, 'source', ch]);
+        }
+      var hm = document.createElement("script");
+      hm.src = "https://hm.baidu.com/hm.js?f80b2b389f44bbfb3bfe1704817d44e0";
+      var s = document.getElementsByTagName("script")[0];
+      s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+
+<script>
+(function () {
+  var CONFIG = {
+    siteName: "猿人学练习平台",
+    title: "请使用电脑访问",
+    desc: "当前练习平台主要面向 PC 浏览器设计，题目阅读、控制台调试、抓包分析与脚本运行都依赖桌面环境。为了获得完整体验，请使用电脑访问。",
+    subDesc: "手机端暂不开放，给你带来不便，敬请谅解。",
+    minWidth: 900,          // 小于这个宽度，且命中移动端特征时触发
+    blockTablet: false      // 是否连平板一起拦截，true=拦平板，false=默认只拦手机
+  };
+
+  function isMobileUA() {
+    var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+    return /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile|Windows Phone/i.test(ua);
+  }
+
+  function isTabletUA() {
+    var ua = navigator.userAgent || "";
+    return /iPad|Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+  }
+
+  function isSmallScreen() {
+    return Math.min(window.innerWidth || 0, window.innerHeight || 0) < CONFIG.minWidth;
+  }
+
+  function shouldBlock() {
+    if (CONFIG.blockTablet) {
+      return (isMobileUA() || isTabletUA()) && isSmallScreen();
+    }
+    return isMobileUA() && isSmallScreen();
+  }
+
+  if (!shouldBlock()) return;
+  if (window.__yrxMobileBlocked__) return;
+  window.__yrxMobileBlocked__ = true;
+
+  var style = document.createElement("style");
+  style.innerHTML = `
+    html.yrx-mobile-blocked,
+    body.yrx-mobile-blocked{
+      overflow:hidden !important;
+      height:100% !important;
+      touch-action:none !important;
+    }
+
+    .yrx-mobile-mask{
+      position:fixed;
+      inset:0;
+      z-index:999999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      box-sizing:border-box;
+      background:
+        radial-gradient(circle at top left, rgba(255,193,120,.20), transparent 32%),
+        radial-gradient(circle at top right, rgba(255,140,60,.16), transparent 30%),
+        linear-gradient(180deg, rgba(255,248,240,.98), rgba(255,252,248,.98));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    }
+
+    .yrx-mobile-card{
+      width:min(92vw, 420px);
+      background:rgba(255,255,255,.96);
+      border:1px solid rgba(241,127,25,.14);
+      border-radius:22px;
+      box-shadow:
+        0 20px 60px rgba(0,0,0,.10),
+        0 8px 24px rgba(241,127,25,.08);
+      overflow:hidden;
+      animation: yrxMobileFadeUp .28s cubic-bezier(.2,.9,.2,1);
+    }
+
+    @keyframes yrxMobileFadeUp{
+      from{ opacity:0; transform:translateY(16px) scale(.98); }
+      to{ opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    .yrx-mobile-head{
+      padding:20px 22px 14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background:linear-gradient(180deg, rgba(255,247,235,.95), rgba(255,255,255,.92));
+      border-bottom:1px solid rgba(0,0,0,.04);
+    }
+
+    .yrx-mobile-icon{
+      width:44px;
+      height:44px;
+      border-radius:14px;
+      flex:0 0 44px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg, rgba(255,138,48,.14), rgba(255,122,0,.08));
+      border:1px solid rgba(255,122,0,.12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+      font-size:22px;
+    }
+
+    .yrx-mobile-head-text{
+      min-width:0;
+    }
+
+    .yrx-mobile-site{
+      font-size:12px;
+      color:#9a6a30;
+      font-weight:700;
+      margin-bottom:4px;
+      letter-spacing:.2px;
+    }
+
+    .yrx-mobile-title{
+      font-size:20px;
+      line-height:1.3;
+      color:#1f1f1f;
+      font-weight:900;
+      margin:0;
+    }
+
+    .yrx-mobile-body{
+      padding:18px 22px 12px;
+      color:#444;
+    }
+
+    .yrx-mobile-desc{
+      margin:0 0 12px;
+      font-size:14px;
+      line-height:1.9;
+      color:#444;
+    }
+
+    .yrx-mobile-sub{
+      margin:0;
+      font-size:13px;
+      line-height:1.8;
+      color:#8a6b42;
+      background:rgba(255,247,230,.75);
+      border:1px solid rgba(255,122,0,.10);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+
+    .yrx-mobile-footer{
+      padding:14px 22px 22px;
+    }
+
+    .yrx-mobile-btn{
+      width:100%;
+      height:46px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(180deg, #f59a39, #f17f19);
+      color:#fff;
+      font-size:15px;
+      font-weight:800;
+      letter-spacing:.2px;
+      box-shadow:0 10px 24px rgba(241,127,25,.22);
+    }
+
+    .yrx-mobile-tips{
+      margin-top:10px;
+      text-align:center;
+      font-size:12px;
+      color:#9a8b7a;
+      line-height:1.7;
+    }
+  `;
+  document.head.appendChild(style);
+
+  function mountBlocker() {
+    document.documentElement.classList.add("yrx-mobile-blocked");
+    document.body.classList.add("yrx-mobile-blocked");
+
+    var wrap = document.createElement("div");
+    wrap.className = "yrx-mobile-mask";
+    wrap.innerHTML = `
+      <div class="yrx-mobile-card" role="dialog" aria-modal="true" aria-label="请使用电脑访问">
+        <div class="yrx-mobile-head">
+          <div class="yrx-mobile-icon">💻</div>
+          <div class="yrx-mobile-head-text">
+            <div class="yrx-mobile-site">${CONFIG.siteName}</div>
+            <h2 class="yrx-mobile-title">${CONFIG.title}</h2>
+          </div>
+        </div>
+        <div class="yrx-mobile-body">
+          <p class="yrx-mobile-desc">${CONFIG.desc}</p>
+          <p class="yrx-mobile-sub">${CONFIG.subDesc}</p>
+        </div>
+        <div class="yrx-mobile-footer">
+          <button class="yrx-mobile-btn" type="button">我知道了</button>
+          <div class="yrx-mobile-tips">建议使用 Chrome / Edge 等桌面浏览器访问</div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(wrap);
+
+    var btn = wrap.querySelector(".yrx-mobile-btn");
+    btn.addEventListener("click", function () {
+      // 不关闭遮罩，只做轻微反馈，避免用户误以为还能继续使用
+      btn.innerText = "请使用电脑访问";
+      btn.style.opacity = "0.92";
+    });
+
+    ["touchmove", "wheel", "scroll"].forEach(function (evt) {
+      wrap.addEventListener(evt, function (e) {
+        e.preventDefault();
+      }, { passive: false });
+    });
+  }
+
+  if (document.body) {
+    mountBlocker();
+  } else {
+    document.addEventListener("DOMContentLoaded", mountBlocker);
+  }
+})();
+</script>
+    <link rel="stylesheet" href="/static/new_match/css/question-page.css">
+    <style>
+        .img_number{
+            position: relative;
+            width: 8.5px;
+        }
+        table {
+          border-collapse: separate;   /* 关键：不能是 collapse */
+          border-spacing: 8px 0;       /* 这就是 td 之间的间隔 */
+          table-layout: fixed;         /* 可选：更稳，不容易挤爆换行 */
+          width: 100%;
+        }
+        tr{
+            display:flex;
+            justify-content:space-between;
+        }
+
+    </style>
+</head>
+<body>
+
+<style>
+/* AI简历测评入口的 NEW 角标。样式内嵌在模板里而不是写进 home.css，
+   是为了不用 bump ?v= 破静态缓存；这次改动只涉及这一个模板文件。 */
+.yrx-new-tag {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 14px;
+    font-weight: 700;
+    font-style: normal;
+    color: #fff;
+    background: linear-gradient(135deg, #ff7a18, #ff3d00);
+    border-radius: 7px;
+    vertical-align: top;
+    letter-spacing: .5px;
+}
+</style>
+<header>
+    <div class="header-container">
+        <div class="header-logo center" onclick="location.href='/';" style="cursor: pointer;">
+            <div class="header-logo-title"><img height="50" src="/static/new_match/images/logo.png" alt=""></div>
+            <div class="header-logo-desc">
+                逆向反混淆练习平台
+            </div>
+        </div>
+        <div class="header-menu">
+            <a href="/" class="header-menu-item header-menu-item-active"><span>首页</span></a>
+            <a href="https://resume.yuanrenxue.cn/" class="header-menu-item" target="_blank"><span>AI简历测评<i class="yrx-new-tag">NEW</i></span></a>
+            <a href="https://j.youzan.com/3OMDUQ" class="header-menu-item" target="_blank"><span>猿人学爬虫逆向课</span></a>
+            <a href="https://tool.yuanrenxue.cn/" class="header-menu-item" target="_blank"><span>采集分析工具</span></a>
+            <a href="https://jsvmp.net/" class="header-menu-item" target="_blank"><span>JS盾</span></a>
+            <a href="https://www.yuanrenxue.cn/" class="header-menu-item" target="_blank"><span>猿人学官网</span></a>
+        </div>
+        <div class="user-info center">
+            <!-- 未登录 -->
+            <button class="login-btn">登录/注册</button>
+            <!-- 已登录 -->
+
+            <div class="user-menu-wrap" style="position: relative; display: inline-block;">
+              <div class="user-logo isLogin" style="display:none;"></div>
+
+              <div class="user-dropdown" style="display:none;">
+                <a href="/profile" class="user-dropdown-item">个人中心</a>
+                <a href="javascript:void(0)" class="user-dropdown-item js-logout">登出</a>
+              </div>
+            </div>
+            <div class="user-name isLogin user-menu-wrap user-menu-trigger" style="display: none"><span class="caret"></span></div>
+        </div>
+    </div>
+</header>
+<div class="bg">
+    <div class="login-box">
+        <span class="close">×</span>
+        <p class="login-title">
+            <img height="45" src="/static/new_match/images/logo.png" alt=""><br>
+            逆向反混淆练习平台
+        </p>
+        <!-- 登录 -->
+        <div class="login-content">
+            <p class="login-type">
+                <span class="act type1">微信登录</span>
+            </p>
+            <div class="wx-login" style="text-align: center;">
+                <div id="login_container"></div>
+            </div>
+<!--            <div class="wx-login-no-account" style="display: none">-->
+<!--                <div style="font-size: 14px;color: #666;margin: 0 20px;">未查询到微信绑定的账号，是否需要注册</div>-->
+<!--                <button type="button" id="register-new-account">注册新账号</button>-->
+<!--                <button type="button" id="bind-exist-account">绑定已有账号</button>-->
+<!--            </div>-->
+<!--            <div class="register" style="display: none">-->
+<!--                注册新账号-->
+<!--                <input type="text" placeholder="请输入您要注册的昵称，默认使用微信名~">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <input type="password" placeholder="重复密码">-->
+<!--                <input type="text" placeholder="请输入邀请码">-->
+<!--                没有邀请码请扫描下方微信，备注“邀请码”领取（邀请码完全免费）-->
+<!--                <div class="ewm2"></div>-->
+<!--                <button id="register">注册</button>-->
+<!--            </div>-->
+<!--            <div class="bind-old-account" style="display: none">-->
+<!--                绑定旧账号-->
+<!--                <input type="text" placeholder="请输入注册时的账号">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <button id="login">绑定</button>-->
+<!--            </div>-->
+        </div>
+        <!-- 登录之后 -->
+        <div class="login-after">
+            扫码加好友 <br>
+            获取<b>猿人学比赛题解题攻略.pdf </b><br>
+            进混淆对抗练习群
+            <div class="ewm"></div>
+        </div>
+
+    </div>
+</div>
+
+<!--<div class="bg">-->
+<!--    <div class="login-box">-->
+<!--        <span class="close">×</span>-->
+<!--        <p class="login-title">-->
+<!--            <img height="45" src="/static/new_match/images/logo.png" alt=""><br>-->
+<!--            逆向反混淆练习平台-->
+<!--        </p>-->
+<!--        &lt;!&ndash; 登录 &ndash;&gt;-->
+<!--        <div class="login-content">-->
+<!--            <p class="login-type">-->
+<!--                <span class="act type1">微信登录</span>-->
+<!--            </p>-->
+<!--            <div class="wx-login" style="text-align: center;">-->
+<!--                <div id="login_container"></div>-->
+<!--            </div>-->
+<!--            <div class="wx-login-no-account" style="display: none">-->
+<!--                <div style="font-size: 14px;color: #666;margin: 0 20px;">未查询到微信绑定的账号，是否需要注册</div>-->
+<!--                <button type="button" id="register-new-account">注册新账号</button>-->
+<!--                <button type="button" id="bind-exist-account">绑定已有账号</button>-->
+<!--            </div>-->
+<!--            <div class="register" style="display: none">-->
+<!--                注册新账号-->
+<!--                <input type="text" placeholder="请输入您要注册的昵称，默认使用微信名~">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <input type="password" placeholder="重复密码">-->
+<!--                <input type="text" placeholder="请输入邀请码">-->
+<!--                没有邀请码请扫描下方微信，备注“邀请码”领取（邀请码完全免费）-->
+<!--                <div class="ewm2"></div>-->
+<!--                <button id="register">注册</button>-->
+<!--            </div>-->
+<!--            <div class="bind-old-account" style="display: none">-->
+<!--                绑定旧账号-->
+<!--                <input type="text" placeholder="请输入注册时的账号">-->
+<!--                <input type="password" placeholder="密码">-->
+<!--                <button id="login">绑定</button>-->
+<!--            </div>-->
+<!--        </div>-->
+<!--        &lt;!&ndash; 登录之后 &ndash;&gt;-->
+<!--        <div class="login-after">-->
+<!--            扫码加好友 <br>-->
+<!--            获取<b>猿人学比赛题解题攻略.pdf </b><br>-->
+<!--            进混淆对抗练习群-->
+<!--            <div class="ewm"></div>-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</div>-->
+
+
+<script>
+(function () {
+    // 避免重复插入
+    if (document.getElementById('yrx-feedback-btn')) return;
+
+    // 注入样式
+    var style = document.createElement('style');
+    style.innerHTML = `
+        #yrx-feedback-btn {
+            position: fixed;
+            right: 28px;
+            bottom: 32px;
+            z-index: 99999;
+            width: 132px;
+            height: 46px;
+            line-height: 46px;
+            text-align: center;
+            background: linear-gradient(135deg, #ff7a18, #ff3d00);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 24px;
+            box-shadow: 0 8px 22px rgba(255, 90, 0, 0.35);
+            cursor: pointer;
+            user-select: none;
+            transition: all .2s ease;
+        }
+
+        #yrx-feedback-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(255, 90, 0, 0.48);
+        }
+
+        #yrx-feedback-panel-mask {
+            position: fixed;
+            left: 0;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, .38);
+            z-index: 99998;
+            display: none;
+        }
+
+        #yrx-feedback-panel {
+            position: fixed;
+            right: 28px;
+            bottom: 92px;
+            z-index: 99999;
+            width: 280px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+            padding: 20px;
+            display: none;
+            font-family: Arial, "Microsoft YaHei", sans-serif;
+        }
+
+        #yrx-feedback-panel h3 {
+            margin: 0 0 12px;
+            font-size: 18px;
+            color: #222;
+        }
+
+        #yrx-feedback-panel p {
+            margin: 8px 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        #yrx-feedback-panel .qq {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ff4d00;
+            letter-spacing: 1px;
+        }
+
+        #yrx-feedback-close {
+            position: absolute;
+            right: 14px;
+            top: 10px;
+            font-size: 22px;
+            color: #999;
+            cursor: pointer;
+        }
+
+        #yrx-feedback-close:hover {
+            color: #333;
+        }
+    `;
+    document.head.appendChild(style);
+
+    // 遮罩
+    var mask = document.createElement('div');
+    mask.id = 'yrx-feedback-panel-mask';
+
+    // 反馈面板
+    var panel = document.createElement('div');
+    panel.id = 'yrx-feedback-panel';
+    panel.innerHTML = `
+        <span id="yrx-feedback-close">×</span>
+        <h3>问题反馈</h3>
+        <p>如果你在使用网站时发现问题，欢迎联系我们反馈。</p>
+        <p>联系 QQ：</p>
+        <p class="qq">605226760</p>
+    `;
+
+    // 按钮
+    var btn = document.createElement('div');
+    btn.id = 'yrx-feedback-btn';
+    btn.innerText = '问题反馈';
+
+    document.body.appendChild(mask);
+    document.body.appendChild(panel);
+    document.body.appendChild(btn);
+
+    function showPanel() {
+        mask.style.display = 'block';
+        panel.style.display = 'block';
+    }
+
+    function hidePanel() {
+        mask.style.display = 'none';
+        panel.style.display = 'none';
+    }
+
+    btn.addEventListener('click', showPanel);
+    mask.addEventListener('click', hidePanel);
+    document.getElementById('yrx-feedback-close').addEventListener('click', hidePanel);
+})();
+</script>
+<div class="question-content" style="top: 50px">
+    <!--    <div style="width: 1170px;margin: auto;"></div>-->
+    <div class="left-content">
+        <div class="left-content-title">
+            <div class="left-content-text" id="topic-title"></div>
+        </div>
+        <div class="left-content-main">
+            <div class="left-content-text">
+                <div style="font-size:15px;color:#333;font-weight:700;margin-bottom:10px;">
+                    题目：雪碧图、样式干扰
+                </div>
+
+                <div style="line-height:1.8;">
+                    <p style="margin:0 0 10px;">
+                        夜色沉下来时，草丛里亮起零星虫火。它们并不聚拢，却总在你将要偏离时，恰到好处地在前方闪一下。
+                        你不敢说这是指路，只能承认：当你心里不再急躁，路就变得愿意“显形”。
+                    </p>
+
+                    <p style="margin:0 0 8px;">
+                        <b>试炼目标：</b>请使用爬虫脚本请求本页的全部5页数据
+                    </p>
+
+                    <div style="margin:10px 0 8px;"><b>试炼步骤：</b></div>
+                    <ol style="margin:0 0 10px;padding-left:18px;color:#666;">
+                        <li>本页面抓包后，你会看到向<code style="background:#f6f7f9;padding:2px 6px;border-radius:6px;">/api/question/4</code>接口发送了一个请求</li>
+                        <li>请使用爬虫脚本，请求所有页码对应的数据，并计算这些值的 <b>加和</b></li>
+                        <li>请将最后值的加和填入输入框，并 <b>提交答案</b>。</li>
+                    </ol>
+
+                    <div style="padding:10px 12px;background:rgba(255,247,230,1);border-radius:8px;color:#8a4b00;">
+                        <b>提醒：</b>发送最后一页时，请将 userAgent 修改为：yuanrenxue，否则将不会返回最后一页的数据
+                    </div>
+                    <div style="margin-top:1%;padding:10px 12px;background:rgba(255,247,230,1);border-radius:8px;color:#8a4b00;">
+                        <b>提醒2：</b>发送请求时请携带 sessionid 参数，每个已登录用户 数字答案都不同~
+                    </div>
+                </div>
+            </div>
+            <div class="pgx" id="pgxPager">
+
+
+  <div class="pgx-list" id="pgxList">
+    <!-- JS 渲染 -->
+  </div>
+
+  <div class="pgx-footer">
+    <button class="pgx-btn" id="pgxPrev">上一页</button>
+
+    <div class="pgx-pages" id="pgxPages">
+      <!-- 固定写死 5 页 -->
+      <button class="pgx-page is-active" data-page="1">1</button>
+      <button class="pgx-page" data-page="2">2</button>
+      <button class="pgx-page" data-page="3">3</button>
+      <button class="pgx-page" data-page="4">4</button>
+      <button class="pgx-page" data-page="5">5</button>
+    </div>
+
+    <button class="pgx-btn" id="pgxNext">下一页</button>
+  </div>
+
+  <div class="pgx-debug" id="pgxDebug" style="display:none;"></div>
+</div>
+
+            <div style="margin-top: 20px">
+                <div class="captcha-prompt">答案输入此提交框内，点击提交即可</div>
+                <div style="text-align: -webkit-center;">
+                    <input type="text" id="answer" class="form-control"
+                           style="margin-top: 20px; width: 170px;height: 42px;text-align: center">
+                </div>
+            </div>
+        </div>
+
+        <div class="left-content-operate center">
+            <div class="left-content-button" data-toggle="modal" data-target="#submit_code" onclick="submit()">
+                提交答案
+            </div>
+        </div>
+    </div>
+    <div class="right-aside">
+        <div class="right-card" id="sideCard">
+
+            <div class="right-card-title">试炼信息</div>
+            <div class="right-card-split"></div>
+            <div class="side-body">
+                <!-- 1) 元信息 -->
+                <div class="side-sec">
+                    <div class="side-sec-title">题目信息</div>
+                    <div class="meta">
+                        <div class="meta-row"><span>难度</span><b id="metaDifficulty">-</b></div>
+                        <div class="meta-row"><span>经验值</span><b id="metaScore">-</b></div>
+                    </div>
+                    <div class="tags" id="metaTags" style="margin-top:10px;"></div>
+                </div>
+
+                <!-- 2) 题目规则 -->
+                <div class="side-sec">
+                    <div class="side-sec-title">规则</div>
+                    <ul class="side-list">
+                        <li>1. 大部分题目，每位修士答案皆不同</li>
+                        <li>2. 提交接口提交过频会导致账号被封禁</li>
+                        <li>3. 扫描下方二维码可以联系作者，反馈问题，提交BUG等</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="wechat-info">
+                <img width="100%" src="/static/new_match/images/wechat-group.png" alt="">
+                加我微信
+                <br>
+                领取比赛题解题攻略
+                <br>
+                拉你进反混淆分享群
+            </div>
+        </div>
+    </div>
+</div>
+<footer>
+    <div class="footer-container" style="justify-content:space-around">
+        <div class="footer-text">
+            Copyright © 2026 猿人学 Python <a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">备案号：蜀ICP备2022000052号-2</a>
+        </div>
+    </div>
+</footer>
+<script src="/static/new_match/question/general.js"></script>
+<script src="/static/new_match/js/common.js?v=20260914"></script>
+<script>
+    let _ajax = $.ajax
+    $.ajax = function (){
+        if (arguments[0].url === "/api/match/4"){
+            window.match4 = arguments[0].data.m
+        }
+        else {
+            _ajax.apply(this, arguments)
+        }
+    }
+</script>
+<script>
+    function submit() {
+        $.ajax({
+            url: '/a/4',
+            method: 'POST',
+            data: {answer: $("#answer").val()},
+            success: function (data) {
+                if (data.code === 2) {
+
+                    // 通关成功，取 exp 接口
+                    $.ajax({
+                        url: '/api/userExp',
+                        dataType: 'json',
+                        success: function (userExp_data) {
+                            expUpAlert("恭喜通关！！！", {
+                                totalExp: userExp_data.real_exp - data.exp,
+                                gainExp: data.exp,
+                                subtitle: "修炼成功，修为精进。",
+                                breakthroughKey: null,
+                                unlockedGateMaxKey: userExp_data.breakthrough_tier,
+                                autoCloseMs: 240000
+                            });
+                        }
+                    })
+                    // setTimeout(() => {
+                    //   window.location.href = '/' ;
+                    // }, 2000);
+                } else if (data.code === 1) {
+                    successAlert("您已做过这道题了~ 请勿重复通关")
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 2000);
+                } else {
+                    failedAlert("答案错误~ 请重新尝试哦")
+                }
+            },
+            error: function () {
+                failedAlert("请登录后再提交答案吧~")
+            }
+        })
+    }
+</script>
+<script>var hexcase = 0;
+    var b64pad = "";
+    var chrsz = 8;
+
+    function hex_md5(s) {
+        return binl2hex(core_md5(str2binl(s), s.length * chrsz))
+    }
+
+    function b64_md5(s) {
+        return binl2b64(core_md5(str2binl(s), s.length * chrsz))
+    }
+
+    function str_md5(s) {
+        return binl2str(core_md5(str2binl(s), s.length * chrsz))
+    }
+
+    function hex_hmac_md5(key, data) {
+        return binl2hex(core_hmac_md5(key, data))
+    }
+
+    function b64_hmac_md5(key, data) {
+        return binl2b64(core_hmac_md5(key, data))
+    }
+
+    function str_hmac_md5(key, data) {
+        return binl2str(core_hmac_md5(key, data))
+    }
+
+    function md5_vm_test() {
+        return hex_md5("abc") == "900150983cd24fb0d6963f7d28e17f72"
+    }
+
+    function core_md5(x, len) {
+        x[len >> 5] |= 0x80 << ((len) % 32);
+        x[(((len + 64) >>> 9) << 4) + 14] = len;
+        var a = 1732584193;
+        var b = -271733879;
+        var c = -1732584194;
+        var d = 271733878;
+        for (var i = 0; i < x.length; i += 16) {
+            var olda = a;
+            var oldb = b;
+            var oldc = c;
+            var oldd = d;
+            a = md5_ff(a, b, c, d, x[i + 0], 7, -680876936);
+            d = md5_ff(d, a, b, c, x[i + 1], 12, -389564586);
+            c = md5_ff(c, d, a, b, x[i + 2], 17, 606105819);
+            b = md5_ff(b, c, d, a, x[i + 3], 22, -1044525330);
+            a = md5_ff(a, b, c, d, x[i + 4], 7, -176418897);
+            d = md5_ff(d, a, b, c, x[i + 5], 12, 1200080426);
+            c = md5_ff(c, d, a, b, x[i + 6], 17, -1473231341);
+            b = md5_ff(b, c, d, a, x[i + 7], 22, -45705983);
+            a = md5_ff(a, b, c, d, x[i + 8], 7, 1770035416);
+            d = md5_ff(d, a, b, c, x[i + 9], 12, -1958414417);
+            c = md5_ff(c, d, a, b, x[i + 10], 17, -42063);
+            b = md5_ff(b, c, d, a, x[i + 11], 22, -1990404162);
+            a = md5_ff(a, b, c, d, x[i + 12], 7, 1804603682);
+            d = md5_ff(d, a, b, c, x[i + 13], 12, -40341101);
+            c = md5_ff(c, d, a, b, x[i + 14], 17, -1502002290);
+            b = md5_ff(b, c, d, a, x[i + 15], 22, 1236535329);
+            a = md5_gg(a, b, c, d, x[i + 1], 5, -165796510);
+            d = md5_gg(d, a, b, c, x[i + 6], 9, -1069501632);
+            c = md5_gg(c, d, a, b, x[i + 11], 14, 643717713);
+            b = md5_gg(b, c, d, a, x[i + 0], 20, -373897302);
+            a = md5_gg(a, b, c, d, x[i + 5], 5, -701558691);
+            d = md5_gg(d, a, b, c, x[i + 10], 9, 38016083);
+            c = md5_gg(c, d, a, b, x[i + 15], 14, -660478335);
+            b = md5_gg(b, c, d, a, x[i + 4], 20, -405537848);
+            a = md5_gg(a, b, c, d, x[i + 9], 5, 568446438);
+            d = md5_gg(d, a, b, c, x[i + 14], 9, -1019803690);
+            c = md5_gg(c, d, a, b, x[i + 3], 14, -187363961);
+            b = md5_gg(b, c, d, a, x[i + 8], 20, 1163531501);
+            a = md5_gg(a, b, c, d, x[i + 13], 5, -1444681467);
+            d = md5_gg(d, a, b, c, x[i + 2], 9, -51403784);
+            c = md5_gg(c, d, a, b, x[i + 7], 14, 1735328473);
+            b = md5_gg(b, c, d, a, x[i + 12], 20, -1926607734);
+            a = md5_hh(a, b, c, d, x[i + 5], 4, -378558);
+            d = md5_hh(d, a, b, c, x[i + 8], 11, -2022574463);
+            c = md5_hh(c, d, a, b, x[i + 11], 16, 1839030562);
+            b = md5_hh(b, c, d, a, x[i + 14], 23, -35309556);
+            a = md5_hh(a, b, c, d, x[i + 1], 4, -1530992060);
+            d = md5_hh(d, a, b, c, x[i + 4], 11, 1272893353);
+            c = md5_hh(c, d, a, b, x[i + 7], 16, -155497632);
+            b = md5_hh(b, c, d, a, x[i + 10], 23, -1094730640);
+            a = md5_hh(a, b, c, d, x[i + 13], 4, 681279174);
+            d = md5_hh(d, a, b, c, x[i + 0], 11, -358537222);
+            c = md5_hh(c, d, a, b, x[i + 3], 16, -722521979);
+            b = md5_hh(b, c, d, a, x[i + 6], 23, 76029189);
+            a = md5_hh(a, b, c, d, x[i + 9], 4, -640364487);
+            d = md5_hh(d, a, b, c, x[i + 12], 11, -421815835);
+            c = md5_hh(c, d, a, b, x[i + 15], 16, 530742520);
+            b = md5_hh(b, c, d, a, x[i + 2], 23, -995338651);
+            a = md5_ii(a, b, c, d, x[i + 0], 6, -198630844);
+            d = md5_ii(d, a, b, c, x[i + 7], 10, 1126891415);
+            c = md5_ii(c, d, a, b, x[i + 14], 15, -1416354905);
+            b = md5_ii(b, c, d, a, x[i + 5], 21, -57434055);
+            a = md5_ii(a, b, c, d, x[i + 12], 6, 1700485571);
+            d = md5_ii(d, a, b, c, x[i + 3], 10, -1894986606);
+            c = md5_ii(c, d, a, b, x[i + 10], 15, -1051523);
+            b = md5_ii(b, c, d, a, x[i + 1], 21, -2054922799);
+            a = md5_ii(a, b, c, d, x[i + 8], 6, 1873313359);
+            d = md5_ii(d, a, b, c, x[i + 15], 10, -30611744);
+            c = md5_ii(c, d, a, b, x[i + 6], 15, -1560198380);
+            b = md5_ii(b, c, d, a, x[i + 13], 21, 1309151649);
+            a = md5_ii(a, b, c, d, x[i + 4], 6, -145523070);
+            d = md5_ii(d, a, b, c, x[i + 11], 10, -1120210379);
+            c = md5_ii(c, d, a, b, x[i + 2], 15, 718787259);
+            b = md5_ii(b, c, d, a, x[i + 9], 21, -343485551);
+            a = safe_add(a, olda);
+            b = safe_add(b, oldb);
+            c = safe_add(c, oldc);
+            d = safe_add(d, oldd)
+        }
+        return Array(a, b, c, d)
+    }
+
+    function md5_cmn(q, a, b, x, s, t) {
+        return safe_add(bit_rol(safe_add(safe_add(a, q), safe_add(x, t)), s), b)
+    }
+
+    function md5_ff(a, b, c, d, x, s, t) {
+        return md5_cmn((b & c) | ((~b) & d), a, b, x, s, t)
+    }
+
+    function md5_gg(a, b, c, d, x, s, t) {
+        return md5_cmn((b & d) | (c & (~d)), a, b, x, s, t)
+    }
+
+    function md5_hh(a, b, c, d, x, s, t) {
+        return md5_cmn(b ^ c ^ d, a, b, x, s, t)
+    }
+
+    function md5_ii(a, b, c, d, x, s, t) {
+        return md5_cmn(c ^ (b | (~d)), a, b, x, s, t)
+    }
+
+    function core_hmac_md5(key, data) {
+        var bkey = str2binl(key);
+        if (bkey.length > 16) bkey = core_md5(bkey, key.length * chrsz);
+        var ipad = Array(16), opad = Array(16);
+        for (var i = 0; i < 16; i++) {
+            ipad[i] = bkey[i] ^ 0x36363636;
+            opad[i] = bkey[i] ^ 0x5C5C5C5C
+        }
+        var hash = core_md5(ipad.concat(str2binl(data)), 512 + data.length * chrsz);
+        return core_md5(opad.concat(hash), 512 + 128)
+    }
+
+    function safe_add(x, y) {
+        var lsw = (x & 0xFFFF) + (y & 0xFFFF);
+        var msw = (x >> 16) + (y >> 16) + (lsw >> 16);
+        return (msw << 16) | (lsw & 0xFFFF)
+    }
+
+    function bit_rol(num, cnt) {
+        return (num << cnt) | (num >>> (32 - cnt))
+    }
+
+    function str2binl(str) {
+        var bin = Array();
+        var mask = (1 << chrsz) - 1;
+        for (var i = 0; i < str.length * chrsz; i += chrsz) bin[i >> 5] |= (str.charCodeAt(i / chrsz) & mask) << (i % 32);
+        return bin
+    }
+
+    function binl2str(bin) {
+        var str = "";
+        var mask = (1 << chrsz) - 1;
+        for (var i = 0; i < bin.length * 32; i += chrsz) str += String.fromCharCode((bin[i >> 5] >>> (i % 32)) & mask);
+        return str
+    }
+
+    function binl2hex(binarray) {
+        var hex_tab = hexcase ? "0123456789ABCDEF" : "0123456789abcdef";
+        var str = "";
+        for (var i = 0; i < binarray.length * 4; i++) {
+            str += hex_tab.charAt((binarray[i >> 2] >> ((i % 4) * 8 + 4)) & 0xF) + hex_tab.charAt((binarray[i >> 2] >> ((i % 4) * 8)) & 0xF)
+        }
+        return str
+    }
+
+    function binl2b64(binarray) {
+        var tab = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        var str = "";
+        for (var i = 0; i < binarray.length * 4; i += 3) {
+            var triplet = (((binarray[i >> 2] >> 8 * (i % 4)) & 0xFF) << 16) | (((binarray[i + 1 >> 2] >> 8 * ((i + 1) % 4)) & 0xFF) << 8) | ((binarray[i + 2 >> 2] >> 8 * ((i + 2) % 4)) & 0xFF);
+            for (var j = 0; j < 4; j++) {
+                if (i * 8 + j * 6 > binarray.length * 32) str += b64pad; else str += tab.charAt((triplet >> 6 * (3 - j)) & 0x3F)
+            }
+        }
+        return str
+    }</script>
+<script>
+(function ($) {
+  var API="/api/question/4", TP=5, PS=10, p=1;
+  var $r=$("#pgxPager"), $l=$("#pgxList"), $pg=$("#pgxPages"),
+      $pre=$("#pgxPrev"), $nxt=$("#pgxNext"), $kw=$("#pgxKw"),
+      $s=$("#pgxStatus"), $dbg=$("#pgxDebug");
+  function ui(){
+    $pre.prop("disabled", p<=1);
+    $nxt.prop("disabled", p>=TP);
+    $pg.find(".pgx-page").each(function(){
+      $(this).toggleClass("is-active", +$(this).data("page")===p);
+    });
+  }
+  function loading(on){
+    $s.text(on?"请求中...":"就绪");
+    $r.css("opacity", on?0.92:1);
+    $pre.add($nxt).add($pg.find(".pgx-page")).prop("disabled", on);
+  }
+  function render(a){
+    // a=(a||[]).slice(0,PS);
+      if (a.indexOf("<td>") !== -1){{
+          $l.html('<div class="pgx-line" style=""><table>'+a+'</table></div>');
+        $("td").addClass("pgx-num")
+        $("td").css("display", "inline-flex")
+        $("td").css("padding", "0px 6px")
+        $("td").css("flex", "none")
+      }}
+    else {
+        $l.html('<div class="pgx-line">'+(a.length
+      ? a.map(n=>'<span class="pgx-num">'+n+'</span>').join("")
+      : '<span class="pgx-empty">暂无数据</span>')+'</div>');
+      }
+
+  }
+  function req(np){
+    p=Math.min(TP,Math.max(1,np)); ui();
+    window.request&&window.request();
+    var d={page:p,pageSize:PS,kw:$.trim($kw.val()||""),m:window.match4};
+    loading(true);
+    $dbg&&$dbg.text("GET "+API+"?"+$.param(d));
+    render(Array(10).fill('加载中...'));
+    $.ajax({
+      url:API,type:"GET",dataType:"json",data:d,timeout:1e4,
+      success:function(res){
+          render((res&&res.info)||res.data); $s.text("加载完成");
+          var j_key = '.' + hex_md5(btoa(res.key + res.value).replace(/=/g, ''));
+            $(j_key).css('display', 'none');
+          },
+      error:function(){
+          failedAlert("接口异常，请使用chrome浏览器开启无痕模式，若错误持续请联系管理员")
+          $s.text("接口异常，请使用chrome浏览器开启无痕模式，若错误持续请联系管理员");
+          },
+      complete:function(){ loading(false); ui(); }
+    });
+  }
+  $pre.on("click", ()=>p>1&&req(p-1));
+  $nxt.on("click", ()=>p<TP&&req(p+1));
+  $pg.on("click",".pgx-page", function(){ req(+$(this).data("page")); });
+  $kw.on("keydown", e=>e.key==="Enter"&&req(1));
+  ui(); req(1);
+})(window.jQuery);
+
+</script>
+</body>
+</html>

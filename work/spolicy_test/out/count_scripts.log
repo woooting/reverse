@@ -1,0 +1,22 @@
+[16:32:14] action: hook + Debugger.enable; goto commit
+[16:32:14] goto: commit ok
+[16:32:15] console: [error] Permissions policy violation: unload is not allowed in this document.
+[16:32:15] sec: 1s: scriptParsed +9 (total 9, VM/no-url 6), paused=0
+[16:32:16] sec: 2s: scriptParsed +1292 (total 1301, VM/no-url 1297), paused=0
+[16:32:17] sec: 3s: scriptParsed +7105 (total 8406, VM/no-url 8402), paused=0
+[16:32:19] sec: 4s: scriptParsed +6518 (total 14924, VM/no-url 14920), paused=0
+[16:32:19] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an
+[16:32:19] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an
+[16:32:19] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an
+[16:32:19] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an
+[16:32:19] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an
+[16:32:19] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an
+[16:32:19] console: [error] Refused to set unsafe header "Connection"
+[16:32:19] console: [error] Refused to set unsafe header "User-Agent"
+[16:32:20] sec: 5s: scriptParsed +6154 (total 21078, VM/no-url 21067), paused=0
+[16:32:21] sec: 6s: scriptParsed +4106 (total 25184, VM/no-url 25173), paused=0
+[16:32:22] sec: 7s: scriptParsed +5160 (total 30344, VM/no-url 30333), paused=0
+[16:32:23] sec: 8s: scriptParsed +4490 (total 34834, VM/no-url 34823), paused=0
+[16:32:24] sec: 9s: scriptParsed +4737 (total 39571, VM/no-url 39560), paused=0
+[16:32:25] sec: 10s: scriptParsed +4968 (total 44539, VM/no-url 44528), paused=0
+[16:33:19] state: {"title": "宁波优策信息技术有限公司", "readyState": "complete", "text_len": 5445, "hook": true, "scriptParsed_total": 298866, "vm_scripts": 298855}

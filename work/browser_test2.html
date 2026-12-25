@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">pending</div>
+<script>
+window.__fn = [];
+var __OrigFunction = Function;
+Object.defineProperty(Function.prototype, 'constructor', {
+  value: function(){ window.__fn.push(Array.from(arguments).map(String).join('|||')); return __OrigFunction.apply(null, arguments); },
+  writable: true, configurable: true
+});
+window.__errs = [];
+console.error = function(){ window.__errs.push(Array.from(arguments).join(' ')); };
+</script>
+<script src="../delect.js"></script>
+<script>
+var out;
+try { out = z('testpwd', 1797557072000); } catch(e) { out = 'EX:' + e; }
+document.getElementById('out').textContent = JSON.stringify({out: out, outLen: out && out.length, fnCalls: window.__fn.slice(0, 30), nErr: window.__fn.length, errs: window.__errs});
+</script>
+</body></html>

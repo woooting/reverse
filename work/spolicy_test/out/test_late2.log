@@ -1,0 +1,23 @@
+[16:08:29] action: loaded; now Debugger.enable (late attach)
+[16:08:31] PAUSED: #1 +1.97s reason=other frames=4
+[16:08:31] frame:   #0 fn='' url= sid=62 col=0
+[16:08:31] frame:   #1 fn='s' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=760709
+[16:08:31] frame:   #2 fn='yzPgf' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=757209
+[16:08:31] frame:   #3 fn='o$5' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761854
+[16:08:31] PAUSED: #2 +2.16s reason=other frames=6
+[16:08:31] frame:   #0 fn='' url= sid=63 col=0
+[16:08:31] frame:   #1 fn='s' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761288
+[16:08:31] frame:   #2 fn='lMnxk' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=756875
+[16:08:31] frame:   #3 fn='s' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761330
+[16:08:31] frame:   #4 fn='yzPgf' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=757209
+[16:08:31] frame:   #5 fn='o$5' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761854
+[16:08:31] PAUSED: #3 +2.38s reason=other frames=8
+[16:08:31] frame:   #0 fn='' url= sid=64 col=0
+[16:08:31] frame:   #1 fn='s' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761288
+[16:08:31] frame:   #2 fn='lMnxk' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=756875
+[16:08:31] frame:   #3 fn='s' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761330
+[16:08:31] frame:   #4 fn='lMnxk' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=756875
+[16:08:31] frame:   #5 fn='s' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761330
+[16:08:31] frame:   #6 fn='yzPgf' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=757209
+[16:08:31] frame:   #7 fn='o$5' url=www.spolicy.com/assets/index-42e51312.js sid=4 col=761854
+[16:08:34] result: paused=3

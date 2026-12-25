@@ -1,0 +1,34 @@
+[16:11:20] H1: ========== H1: Function Proxy hook via add_init_script ==========
+[16:11:21] H1: goto commit (Debugger.enable, no DevTools UI)
+[16:11:21] H1-goto: status=200
+[16:11:21] H1-console: [error] Permissions policy violation: unload is not allowed in this document.
+[16:11:23] H1-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/-2026112
+[16:11:23] H1-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:23] H1-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:23] H1-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:23] H1-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:23] H1-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:23] H1-console: [error] Refused to set unsafe header "Connection"
+[16:11:23] H1-console: [error] Refused to set unsafe header "User-Agent"
+[16:11:32] H1-state: {"title": "宁波优策信息技术有限公司", "readyState": "complete", "text_len": 5503, "hook_installed": true, "hook_error": null, "fn_is_proxy_check": "function () { [native code] }", "paused_total": 0}
+[16:11:33] H2: ========== H2: patch s() entry with return; ==========
+[16:11:33] H2: function s entry at 757267; context='function s(e){function t(e,t,n,o,r){return l(0,t-435,o- -167'
+[16:11:33] H2: patched len=1282984 (orig 1282977)
+[16:11:34] H2: goto commit (Debugger.enable, no DevTools UI)
+[16:11:34] H2-goto: status=200
+[16:11:34] H2-route: fulfilled patched js len=1282984
+[16:11:35] H2-console: [error] Permissions policy violation: unload is not allowed in this document.
+[16:11:35] H2-PAUSED: #1 frames=9 top= col1=810081
+[16:11:35] H2-PAUSED: #2 frames=11 top= col1=810833
+[16:11:35] H2-PAUSED: #3 frames=13 top= col1=810833
+[16:11:35] H2-PAUSED: #4 frames=15 top= col1=810833
+[16:11:37] H2-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/-2026112
+[16:11:38] H2-console: [error] Refused to set unsafe header "Connection"
+[16:11:38] H2-console: [error] Refused to set unsafe header "User-Agent"
+[16:11:38] H2-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:38] H2-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:38] H2-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:38] H2-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:11:38] H2-console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[16:13:40] H2-state-err: Error('Page.evaluate: Target crashed ')
+[16:13:40] H2-shot-err: Error('Page.screenshot: Target crashed \nCall log:\n  - taking page screenshot\n  - waiting for fonts to load...\n  - fo

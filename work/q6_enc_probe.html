@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="out">pending</div>
+<script src="/delect.js"></script>
+<script>
+var n = _n('jsencrypt'); var g = new n;
+var JSEncrypt = g.jsencrypt.constructor;
+var enc = new JSEncrypt();
+enc.setPublicKey("-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCaHau5Ph30il1ZeGE5ANIb/g4M\nFbPADb1lDh/PPfRVF0IH0FcA9mCIaLPCrbzK1gjNPtvSq256YVUQ5Jw0InWfrDzt\nxQa1R1eBem0fH/iCPY3KSWpxRowQmlMCykMCjb9SUt4hFmH2ERyVCd5PYU+dTAcG\ni63uNSASaxpZrBBheQIDAQAB\n-----END PUBLIC KEY-----\n");
+var c = enc.encrypt("1|1797557646000");
+document.getElementById('out').textContent = JSON.stringify({c: c});
+</script></body></html>

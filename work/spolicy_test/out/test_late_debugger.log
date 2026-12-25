@@ -1,0 +1,16 @@
+[16:07:19] action: [G1] normal load, NO debugger domain
+[16:07:24] G1-state: {"title": "宁波优策信息技术有限公司", "readyState": "complete", "text_len": 2144}
+[16:07:24] action: [G2] page already loaded; now Debugger.enable (late attach)
+[16:07:26] G2-PAUSED: reason=other frames=4 top= col0=0
+[16:07:26] G2-PAUSED: reason=other frames=6 top= col0=0
+[16:07:27] G2-PAUSED: reason=other frames=8 top= col0=0
+[16:07:27] G2-PAUSED: reason=other frames=10 top= col0=0
+[16:07:28] G2-result: late-attach paused count in 4s = 4
+[16:07:28] action: [G3] control: reload with Debugger already enabled
+[16:07:32] G3-reload: commit ok
+[16:07:32] G3-PAUSED: reason=other frames=4 top=
+[16:07:32] G3-PAUSED: reason=other frames=9 top=
+[16:07:32] G3-PAUSED: reason=other frames=11 top=
+[16:07:32] G3-PAUSED: reason=other frames=13 top=
+[16:07:39] G3-PAUSED: reason=other frames=15 top=
+[16:07:43] G3-result: reload-with-debugger paused count = 5

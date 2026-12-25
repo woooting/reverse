@@ -1,0 +1,181 @@
+[15:54:55] action: [B] Debugger.enable done (NO DevTools UI); goto commit
+[15:54:56] request: GET document https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:54:56] response: 200 document https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:54:56] navigate: main=True url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:54:56] goto-commit: status=200
+[15:54:56] request: GET script https://www.spolicy.com/assets/index-42e51312.js
+[15:54:56] request: GET stylesheet https://www.spolicy.com/assets/index-68f7196d.css
+[15:54:56] request: GET script https://hm.baidu.com/hm.js?6146f11e5afab71309b3accbfc4a932e
+[15:54:56] response: 200 stylesheet https://www.spolicy.com/assets/index-68f7196d.css
+[15:54:56] request: GET script https://aq.pogpt.cn/embedChatbot.js?v=20261023-policy-route-close-r3
+[15:54:56] response: 200 script https://hm.baidu.com/hm.js?6146f11e5afab71309b3accbfc4a932e
+[15:54:56] console: [error] Permissions policy violation: unload is not allowed in this document.
+[15:54:56] request: GET image https://hm.baidu.com/hm.gif?hca=C07ECC9FDE6D432D&cc=1&ck=1&cl=24-bit&ds=1600x900&vl=900&et=0&ja=0&ln=zh-cn&lo=0&rnd=1762744992&si=6146f11e5afab71309b3accbfc4a93
+[15:54:56] response: 200 image https://hm.baidu.com/hm.gif?hca=C07ECC9FDE6D432D&cc=1&ck=1&cl=24-bit&ds=1600x900&vl=900&et=0&ja=0&ln=zh-cn&lo=0&rnd=1762744992&si=6146f11e5afab71309b3accbfc4a93
+[15:54:56] response: 200 script https://www.spolicy.com/assets/index-42e51312.js
+[15:54:56] PAUSED: #1 reason=other frames=9
+[15:54:56] PAUSED-frame: #0 fn='' url= sid=11 len=36 line=2 col=0
+[15:54:56] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=760709
+[15:54:56] PAUSED-frame: #2 fn='yzPgf' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=757209
+[15:54:56] PAUSED-frame: #3 fn='o$5' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761854
+[15:54:56] PAUSED-frame: #4 fn='ouSDb' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=736690
+[15:54:56] PAUSED-frame: #5 fn='' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=738764
+[15:54:56] VM-SOURCE: sid=11: "(function anonymous(\n) {\ndebugger\n})"
+[15:54:56] PAUSED-eval: frame0 [String(this)] => action
+[15:54:56] PAUSED-eval: frame0 [this && this.length] => 6
+[15:54:56] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:56] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:56] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:56] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:57] PAUSED: #2 reason=other frames=11
+[15:54:57] PAUSED-frame: #0 fn='' url= sid=18 len=36 line=2 col=0
+[15:54:57] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761288
+[15:54:57] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:57] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:57] PAUSED-frame: #4 fn='yzPgf' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=757209
+[15:54:57] PAUSED-frame: #5 fn='o$5' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761854
+[15:54:57] PAUSED-eval: frame0 [String(this)] => stateObject
+[15:54:57] PAUSED-eval: frame0 [this && this.length] => 11
+[15:54:57] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:57] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:57] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:57] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:57] PAUSED: #3 reason=other frames=13
+[15:54:57] PAUSED-frame: #0 fn='' url= sid=25 len=36 line=2 col=0
+[15:54:57] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761288
+[15:54:57] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:57] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:57] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:57] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:57] PAUSED-eval: frame0 [String(this)] => stateObject
+[15:54:57] PAUSED-eval: frame0 [this && this.length] => 11
+[15:54:57] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:57] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:57] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:57] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:57] PAUSED: #4 reason=other frames=15
+[15:54:57] PAUSED-frame: #0 fn='' url= sid=32 len=36 line=2 col=0
+[15:54:57] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761288
+[15:54:57] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:57] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:57] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:57] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:57] PAUSED-eval: frame0 [String(this)] => stateObject
+[15:54:57] PAUSED-eval: frame0 [this && this.length] => 11
+[15:54:57] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:57] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:57] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:57] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:58] PAUSED: #5 reason=other frames=17
+[15:54:58] PAUSED-frame: #0 fn='' url= sid=39 len=36 line=2 col=0
+[15:54:58] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761288
+[15:54:58] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:58] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:58] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:58] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:58] PAUSED-eval: frame0 [String(this)] => stateObject
+[15:54:58] PAUSED-eval: frame0 [this && this.length] => 11
+[15:54:58] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:58] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:58] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:58] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:58] PAUSED: #6 reason=other frames=19
+[15:54:58] PAUSED-frame: #0 fn='' url= sid=46 len=36 line=2 col=0
+[15:54:58] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761288
+[15:54:58] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:58] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:58] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:58] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:58] PAUSED-eval: frame0 [String(this)] => stateObject
+[15:54:58] PAUSED-eval: frame0 [this && this.length] => 11
+[15:54:58] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:58] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:58] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:58] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:58] PAUSED: #7 reason=other frames=21
+[15:54:58] PAUSED-frame: #0 fn='' url= sid=53 len=36 line=2 col=0
+[15:54:58] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761288
+[15:54:58] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:58] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:58] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:58] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:58] PAUSED-eval: frame0 [String(this)] => stateObject
+[15:54:58] PAUSED-eval: frame0 [this && this.length] => 11
+[15:54:58] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:58] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:58] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:58] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:59] PAUSED: #8 reason=other frames=23
+[15:54:59] PAUSED-frame: #0 fn='' url= sid=60 len=36 line=2 col=0
+[15:54:59] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761288
+[15:54:59] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:59] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:59] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=756875
+[15:54:59] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 len=1282977 line=0 col=761330
+[15:54:59] PAUSED-eval: frame0 [String(this)] => stateObject
+[15:54:59] PAUSED-eval: frame0 [this && this.length] => 11
+[15:54:59] PAUSED-eval: frame0 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:59] PAUSED-eval: frame1 [String(this)] => undefined
+[15:54:59] PAUSED-eval: frame1 [this && this.length] => undefined
+[15:54:59] PAUSED-eval: frame1 [typeof script !== 'undefined' ? String(script).sli] => NO script
+[15:54:59] action: paused total=8 handled=8
+[15:55:01] navigate: main=True url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:55:01] request: GET image https://www.spolicy.com/assets/logo3-5403f631.svg
+[15:55:01] request: GET image https://www.spolicy.com/assets/logo1-34e493fa.svg
+[15:55:01] request: GET image https://www.spolicy.com/assets/qr-11b29d8e.png
+[15:55:01] request: GET image https://www.spolicy.com/assets/zixun-a5534a96.svg
+[15:55:01] request: GET xhr https://www.spolicy.com/info_api/hotSearchTerms/findHotSearchTerms
+[15:55:01] request: GET xhr https://www.spolicy.com/info_api/policyType/findTypeShow
+[15:55:01] request: GET script https://www.spolicy.com/assets/Index-8134be9a.js
+[15:55:01] request: GET script https://www.spolicy.com/assets/TheNewsAndRank-6a0b149f.js
+[15:55:01] request: GET stylesheet https://www.spolicy.com/assets/TheNewsAndRank-54924504.css
+[15:55:01] request: GET script https://www.spolicy.com/assets/TypePolicy-6d707a60.js
+[15:55:01] request: GET stylesheet https://www.spolicy.com/assets/TypePolicy-74f747ab.css
+[15:55:01] request: GET script https://www.spolicy.com/assets/PolicyList-dccb8fb1.js
+[15:55:01] request: GET stylesheet https://www.spolicy.com/assets/PolicyList-6930988c.css
+[15:55:01] request: GET script https://www.spolicy.com/assets/YEmpty-b1fad4b5.js
+[15:55:01] request: GET script https://www.spolicy.com/assets/lodash-0e607065.js
+[15:55:01] request: GET script https://www.spolicy.com/assets/usePolicy-ffb705df.js
+[15:55:01] response: 200 script https://aq.pogpt.cn/embedChatbot.js?v=20261023-policy-route-close-r3
+[15:55:01] response: 200 stylesheet https://www.spolicy.com/assets/TheNewsAndRank-54924504.css
+[15:55:01] response: 200 stylesheet https://www.spolicy.com/assets/PolicyList-6930988c.css
+[15:55:01] response: 200 stylesheet https://www.spolicy.com/assets/TypePolicy-74f747ab.css
+[15:55:01] response: 200 script https://www.spolicy.com/assets/Index-8134be9a.js
+[15:55:01] response: 200 xhr https://www.spolicy.com/info_api/hotSearchTerms/findHotSearchTerms
+[15:55:01] response: 200 xhr https://www.spolicy.com/info_api/policyType/findTypeShow
+[15:55:01] response: 200 script https://www.spolicy.com/assets/TheNewsAndRank-6a0b149f.js
+[15:55:01] response: 200 script https://www.spolicy.com/assets/TypePolicy-6d707a60.js
+[15:55:01] response: 200 script https://www.spolicy.com/assets/PolicyList-dccb8fb1.js
+[15:55:01] response: 200 script https://www.spolicy.com/assets/YEmpty-b1fad4b5.js
+[15:55:01] response: 200 image https://www.spolicy.com/assets/logo3-5403f631.svg
+[15:55:01] response: 200 image https://www.spolicy.com/assets/logo1-34e493fa.svg
+[15:55:01] response: 200 image https://www.spolicy.com/assets/qr-11b29d8e.png
+[15:55:01] response: 200 script https://www.spolicy.com/assets/usePolicy-ffb705df.js
+[15:55:01] response: 200 image https://www.spolicy.com/assets/zixun-a5534a96.svg
+[15:55:01] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/-2026112
+[15:55:01] request: GET image https://img.spolicy.com/-20261127094707.
+[15:55:01] response: 200 script https://www.spolicy.com/assets/lodash-0e607065.js
+[15:55:01] navigate: main=True url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:55:01] request: GET xhr https://www.spolicy.com/info_api/customerVisits/browse
+[15:55:01] request: POST xhr https://www.spolicy.com/info_api/policyType/showPolicyType
+[15:55:01] request: GET xhr https://www.spolicy.com/info_api/policyInfo/specificPolicyInfoFive
+[15:55:01] request: GET xhr https://www.spolicy.com/info_api/policyInfo/findPolicyInfoClick
+[15:55:01] request: GET xhr https://www.spolicy.com/info_api/customer/info
+[15:55:01] response: 200 image https://img.spolicy.com/-20261127094707.
+[15:55:01] response: 200 xhr https://www.spolicy.com/info_api/policyInfo/findPolicyInfoClick
+[15:55:01] response: 200 xhr https://www.spolicy.com/info_api/customerVisits/browse
+[15:55:01] response: 200 xhr https://www.spolicy.com/info_api/customer/info
+[15:55:01] console: [error] Refused to set unsafe header "Connection"
+[15:55:01] console: [error] Refused to set unsafe header "User-Agent"
+[15:55:01] request: GET xhr https://customer.yqyk.nbyouce.cn/api/homeInfo/monthlyInfo?page=1&pageSize=5&keyWord=&type=0
+[15:55:01] response: 200 xhr https://www.spolicy.com/info_api/policyInfo/specificPolicyInfoFive
+[15:55:01] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[15:55:01] request: GET image https://img.spolicy.com/%E6%94%BF%E7%AD%96%E8%A6%81%E9%97%BB-20240402142324.png
+[15:55:01] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[15:55:01] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[15:55:01] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[15:55:01] console: [warning] Mixed Content: The page at 'https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A' was loaded over HTTPS, but requested an insecure element 'http://img.spolicy.com/%E6%94%B
+[15:55:01] response: 200 xhr https://customer.yqyk.nbyouce.cn/api/homeInfo/monthlyInfo?page=1&pageSize=5&keyWord=&type=0
+[15:55:01] response: 200 xhr https://www.spolicy.com/info_api/policyType/showPolicyType
+[15:55:01] response: 200 image https://img.spolicy.com/%E6%94%BF%E7%AD%96%E8%A6%81%E9%97%BB-20240402142324.png
+[15:55:01] state: {"url": "https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A", "title": "宁波优策信息技术有限公司", "readyState": "complete", "body_text_len": 5324, "body_text_head": "全国\n政策类型\n政策服务\n政策匹配\n产业资讯\n关于我们\n搜索\n首页\n政策类型\n公示公告\n关于刘清汝等78位同志取得交通运输工程专业中级专业技术资格的通知 阜人社秘〔2026〕45号\n各县、市、区人力资源和社会保障局，市直有关单位： 经阜阳市交通运输工程专业中级职称评审委员会2026年12月3日会议评"}

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">pending</div>
+<script src="/delect.js"></script>
+<script>
+window.i = '';
+var t = Date.parse(new Date());
+window.o = window.o ? (window.o = 1) : window.o++;
+var m = r(t, window.o);
+var q = window.i += window.o + '-' + t + "|";
+document.getElementById('out').textContent = JSON.stringify({t: t, o: window.o, m: m, q: q});
+</script>
+</body></html>

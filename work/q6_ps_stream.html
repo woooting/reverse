@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">pending</div>
+<script src="/delect.js"></script>
+<script>
+var outs = [];
+var n = _n('jsencrypt');
+for (var i = 0; i < 8; i++) {
+  var g = new n;
+  var k = g.jsencrypt.getKey();
+  var proto = Object.getPrototypeOf(k.n);
+  var orig = proto.modPowInt;
+  var cap = null;
+  proto.modPowInt = function(e, m) { cap = this.toString(16); return orig.call(this, e, m); };
+  var t = Date.parse(new Date()) + i;
+  var m = r(t, 1);
+  proto.modPowInt = orig;
+  outs.push({t: t, em: cap, m: m});
+}
+document.getElementById('out').textContent = JSON.stringify(outs);
+</script>
+</body></html>

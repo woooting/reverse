@@ -1,0 +1,169 @@
+[15:51:43] action: CDP Debugger.enable done; goto with wait_until=commit
+[15:51:43] A-request: GET document https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:51:43] A-response: 200 document https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:51:43] A-navigate: main=True url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:51:43] goto-commit: status=200 url=https://www.spolicy.com/typePolicy?id=6&name=%E5%85%AC%E7%A4%BA%E5%85%AC%E5%91%8A
+[15:51:43] A-request: GET script https://www.spolicy.com/assets/index-42e51312.js
+[15:51:43] A-request: GET stylesheet https://www.spolicy.com/assets/index-68f7196d.css
+[15:51:43] A-request: GET script https://hm.baidu.com/hm.js?6146f11e5afab71309b3accbfc4a932e
+[15:51:43] A-response: 200 stylesheet https://www.spolicy.com/assets/index-68f7196d.css
+[15:51:43] A-request: GET script https://aq.pogpt.cn/embedChatbot.js?v=20261023-policy-route-close-r3
+[15:51:43] A-response: 200 script https://hm.baidu.com/hm.js?6146f11e5afab71309b3accbfc4a932e
+[15:51:43] A-console: [error] Permissions policy violation: unload is not allowed in this document.
+[15:51:43] A-request: GET image https://hm.baidu.com/hm.gif?hca=9EFB74C37D8E9B82&cc=1&ck=1&cl=24-bit&ds=1600x900&vl=900&et=0&ja=0&ln=zh-cn&lo=0&rnd=1433212874&si=6146f11e5afab71309b3accbfc4a932e&v=1.3.2&lv=1&sn=23729&r=0&ww=1600&u=h
+[15:51:43] A-response: 200 script https://www.spolicy.com/assets/index-42e51312.js
+[15:51:43] PAUSED: #1 reason=other data=None hitBreakpoints=[] frames=9
+[15:51:43] PAUSED-frame: #0 fn='' url=<no-url scriptId=9 len=64> sid=9 line=2 col=0 scopes=[('local', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=760709 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #2 fn='yzPgf' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=757209 scopes=[('local', 'yzPgf', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #3 fn='o$5' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761854 scopes=[('local', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #4 fn='ouSDb' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=736690 scopes=[('local', 'ouSDb', 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #5 fn='' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=738764 scopes=[('block', None, 'Object'), ('local', None, 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #6 fn='n' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=735997 scopes=[('block', 'n', 'Object'), ('local', 'n', 'Object'), ('block', None, 'Object'), ('closure', None, 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #7 fn='' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=739014 scopes=[('local', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-frame: #8 fn='' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=739017 scopes=[('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:43] PAUSED-eval: frame0 [typeof this] => object
+[15:51:43] PAUSED-eval: frame0 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 0,1,2,3,4,5
+[15:51:43] PAUSED-eval: frame0 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:43] PAUSED-eval: frame0 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => no f
+[15:51:43] PAUSED-eval: frame1 [typeof this] => undefined
+[15:51:43] PAUSED-eval: frame1 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:43] PAUSED-eval: frame1 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:43] PAUSED-eval: frame1 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:43] PAUSED-eval: frame2 [typeof this] => object
+[15:51:43] PAUSED-eval: frame2 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => vOyCg,zwuzR,zoiDJ,DWPik,PeLqQ,XGTTh,gdZss,jdKbC,dJxVA,ldTFR,tqgLg,tnJhr,MyRzp,RdkhJ,jiMmB,KJVWr,sEGly,gxdNT,igxhu,tdtMw,XvLSg,XpqMQ,nvmiO,klsDH,UecaZ,NeJrE,OIPFL,tipQS,YLTns,ihmVh,qLlov,nVLDr,CPDuo,vbUkZ,aVskq,EMIqV,KIFLo,GAjnL,lMnxk,jhZZY
+[15:51:43] PAUSED-eval: frame2 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:43] PAUSED-eval: frame2 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:43] PAUSED-eval: frame3 [typeof this] => undefined
+[15:51:43] PAUSED-eval: frame3 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:43] PAUSED-eval: frame3 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:43] PAUSED-eval: frame3 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:43] PAUSED-scope: frame0 scope0 local(None) n=0: 
+[15:51:43] PAUSED-scope: frame1 scope0 local(s) n=8: e=0; t=function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}; n=Object; r=function r(e,t,n,r,a){return o(e- -546,r,n-159)}; a=function a(e,t,n,o,r){return l(0,t-23,o- -957,0,t)}; u=function u(e,t,n,r,a){return o(t- -563,n,n-411)}; c=function c(e,t,n,o,r){return l(0,t-263,t- -1453,0,r)}; arguments=Arguments(1)
+[15:51:43] PAUSED-scope: frame1 scope1 closure(o$5) n=9: t=None; n=None; o=function o(e,t,n,o,r){return KN$1(e-63,t,n-13,e-1535)}; r=None; a=None; i=Object; l=function l(e,t,n,o,r){return KO(n-716,t-15,n-25,r)}; s=function s(e){function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}con; arguments=None
+[15:51:43] PAUSED: #1 resumed via CDP
+[15:51:44] PAUSED: #2 reason=other data=None hitBreakpoints=[] frames=11
+[15:51:44] PAUSED-frame: #0 fn='' url=<no-url scriptId=29 len=64> sid=29 line=2 col=0 scopes=[('local', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761288 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #4 fn='yzPgf' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=757209 scopes=[('local', 'yzPgf', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #5 fn='o$5' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761854 scopes=[('local', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #6 fn='ouSDb' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=736690 scopes=[('local', 'ouSDb', 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #7 fn='' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=738764 scopes=[('block', None, 'Object'), ('local', None, 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #8 fn='n' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=735997 scopes=[('block', 'n', 'Object'), ('local', 'n', 'Object'), ('block', None, 'Object'), ('closure', None, 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #9 fn='' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=739014 scopes=[('local', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-eval: frame0 [typeof this] => object
+[15:51:44] PAUSED-eval: frame0 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 0,1,2,3,4,5,6,7,8,9,10
+[15:51:44] PAUSED-eval: frame0 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame0 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => no f
+[15:51:44] PAUSED-eval: frame1 [typeof this] => undefined
+[15:51:44] PAUSED-eval: frame1 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:44] PAUSED-eval: frame1 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame1 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-eval: frame2 [typeof this] => object
+[15:51:44] PAUSED-eval: frame2 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => vOyCg,zwuzR,zoiDJ,DWPik,PeLqQ,XGTTh,gdZss,jdKbC,dJxVA,ldTFR,tqgLg,tnJhr,MyRzp,RdkhJ,jiMmB,KJVWr,sEGly,gxdNT,igxhu,tdtMw,XvLSg,XpqMQ,nvmiO,klsDH,UecaZ,NeJrE,OIPFL,tipQS,YLTns,ihmVh,qLlov,nVLDr,CPDuo,vbUkZ,aVskq,EMIqV,KIFLo,GAjnL,lMnxk,jhZZY
+[15:51:44] PAUSED-eval: frame2 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame2 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-eval: frame3 [typeof this] => undefined
+[15:51:44] PAUSED-eval: frame3 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:44] PAUSED-eval: frame3 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame3 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-scope: frame0 scope0 local(None) n=0: 
+[15:51:44] PAUSED-scope: frame1 scope0 local(s) n=8: e=1; t=function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}; n=Object; r=function r(e,t,n,r,a){return o(e- -546,r,n-159)}; a=function a(e,t,n,o,r){return l(0,t-23,o- -957,0,t)}; u=function u(e,t,n,r,a){return o(t- -563,n,n-411)}; c=function c(e,t,n,o,r){return l(0,t-263,t- -1453,0,r)}; arguments=Arguments(1)
+[15:51:44] PAUSED-scope: frame1 scope1 closure(o$5) n=9: t=None; n=None; o=function o(e,t,n,o,r){return KN$1(e-63,t,n-13,e-1535)}; r=None; a=None; i=Object; l=function l(e,t,n,o,r){return KO(n-716,t-15,n-25,r)}; s=function s(e){function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}con; arguments=None
+[15:51:44] PAUSED: #2 resumed via CDP
+[15:51:44] PAUSED: #3 reason=other data=None hitBreakpoints=[] frames=13
+[15:51:44] PAUSED-frame: #0 fn='' url=<no-url scriptId=49 len=64> sid=49 line=2 col=0 scopes=[('local', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761288 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #6 fn='yzPgf' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=757209 scopes=[('local', 'yzPgf', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #7 fn='o$5' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761854 scopes=[('local', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #8 fn='ouSDb' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=736690 scopes=[('local', 'ouSDb', 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #9 fn='' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=738764 scopes=[('block', None, 'Object'), ('local', None, 'Object'), ('closure', None, 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-eval: frame0 [typeof this] => object
+[15:51:44] PAUSED-eval: frame0 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 0,1,2,3,4,5,6,7,8,9,10
+[15:51:44] PAUSED-eval: frame0 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame0 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => no f
+[15:51:44] PAUSED-eval: frame1 [typeof this] => undefined
+[15:51:44] PAUSED-eval: frame1 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:44] PAUSED-eval: frame1 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame1 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-eval: frame2 [typeof this] => object
+[15:51:44] PAUSED-eval: frame2 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => vOyCg,zwuzR,zoiDJ,DWPik,PeLqQ,XGTTh,gdZss,jdKbC,dJxVA,ldTFR,tqgLg,tnJhr,MyRzp,RdkhJ,jiMmB,KJVWr,sEGly,gxdNT,igxhu,tdtMw,XvLSg,XpqMQ,nvmiO,klsDH,UecaZ,NeJrE,OIPFL,tipQS,YLTns,ihmVh,qLlov,nVLDr,CPDuo,vbUkZ,aVskq,EMIqV,KIFLo,GAjnL,lMnxk,jhZZY
+[15:51:44] PAUSED-eval: frame2 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame2 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-eval: frame3 [typeof this] => undefined
+[15:51:44] PAUSED-eval: frame3 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:44] PAUSED-eval: frame3 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame3 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-scope: frame0 scope0 local(None) n=0: 
+[15:51:44] PAUSED-scope: frame1 scope0 local(s) n=8: e=2; t=function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}; n=Object; r=function r(e,t,n,r,a){return o(e- -546,r,n-159)}; a=function a(e,t,n,o,r){return l(0,t-23,o- -957,0,t)}; u=function u(e,t,n,r,a){return o(t- -563,n,n-411)}; c=function c(e,t,n,o,r){return l(0,t-263,t- -1453,0,r)}; arguments=Arguments(1)
+[15:51:44] PAUSED-scope: frame1 scope1 closure(o$5) n=9: t=None; n=None; o=function o(e,t,n,o,r){return KN$1(e-63,t,n-13,e-1535)}; r=None; a=None; i=Object; l=function l(e,t,n,o,r){return KO(n-716,t-15,n-25,r)}; s=function s(e){function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}con; arguments=None
+[15:51:44] PAUSED: #3 resumed via CDP
+[15:51:44] PAUSED: #4 reason=other data=None hitBreakpoints=[] frames=15
+[15:51:44] PAUSED-frame: #0 fn='' url=<no-url scriptId=68 len=64> sid=68 line=2 col=0 scopes=[('local', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761288 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #6 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #7 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #8 fn='yzPgf' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=757209 scopes=[('local', 'yzPgf', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-frame: #9 fn='o$5' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761854 scopes=[('local', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:44] PAUSED-eval: frame0 [typeof this] => object
+[15:51:44] PAUSED-eval: frame0 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 0,1,2,3,4,5,6,7,8,9,10
+[15:51:44] PAUSED-eval: frame0 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame0 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => no f
+[15:51:44] PAUSED-eval: frame1 [typeof this] => undefined
+[15:51:44] PAUSED-eval: frame1 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:44] PAUSED-eval: frame1 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame1 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-eval: frame2 [typeof this] => object
+[15:51:44] PAUSED-eval: frame2 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => vOyCg,zwuzR,zoiDJ,DWPik,PeLqQ,XGTTh,gdZss,jdKbC,dJxVA,ldTFR,tqgLg,tnJhr,MyRzp,RdkhJ,jiMmB,KJVWr,sEGly,gxdNT,igxhu,tdtMw,XvLSg,XpqMQ,nvmiO,klsDH,UecaZ,NeJrE,OIPFL,tipQS,YLTns,ihmVh,qLlov,nVLDr,CPDuo,vbUkZ,aVskq,EMIqV,KIFLo,GAjnL,lMnxk,jhZZY
+[15:51:44] PAUSED-eval: frame2 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame2 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-eval: frame3 [typeof this] => undefined
+[15:51:44] PAUSED-eval: frame3 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:44] PAUSED-eval: frame3 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:44] PAUSED-eval: frame3 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:44] PAUSED-scope: frame0 scope0 local(None) n=0: 
+[15:51:44] PAUSED-scope: frame1 scope0 local(s) n=8: e=3; t=function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}; n=Object; r=function r(e,t,n,r,a){return o(e- -546,r,n-159)}; a=function a(e,t,n,o,r){return l(0,t-23,o- -957,0,t)}; u=function u(e,t,n,r,a){return o(t- -563,n,n-411)}; c=function c(e,t,n,o,r){return l(0,t-263,t- -1453,0,r)}; arguments=Arguments(1)
+[15:51:44] PAUSED-scope: frame1 scope1 closure(o$5) n=9: t=None; n=None; o=function o(e,t,n,o,r){return KN$1(e-63,t,n-13,e-1535)}; r=None; a=None; i=Object; l=function l(e,t,n,o,r){return KO(n-716,t-15,n-25,r)}; s=function s(e){function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}con; arguments=None
+[15:51:44] PAUSED: #4 resumed via CDP
+[15:51:45] PAUSED: #5 reason=other data=None hitBreakpoints=[] frames=17
+[15:51:45] PAUSED-frame: #0 fn='' url=<no-url scriptId=87 len=64> sid=87 line=2 col=0 scopes=[('local', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #1 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761288 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #2 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #3 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #4 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #5 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #6 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #7 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #8 fn='lMnxk' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=756875 scopes=[('local', 'lMnxk', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-frame: #9 fn='s' url=https://www.spolicy.com/assets/index-42e51312.js sid=4 line=0 col=761330 scopes=[('local', 's', 'Object'), ('closure', 'o$5', 'Object'), ('module', None, 'Object'), ('script', None, 'Object'), ('global', None, 'Window')]
+[15:51:45] PAUSED-eval: frame0 [typeof this] => object
+[15:51:45] PAUSED-eval: frame0 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 0,1,2,3,4,5,6,7,8,9,10
+[15:51:45] PAUSED-eval: frame0 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:45] PAUSED-eval: frame0 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => no f
+[15:51:45] PAUSED-eval: frame1 [typeof this] => undefined
+[15:51:45] PAUSED-eval: frame1 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:45] PAUSED-eval: frame1 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:45] PAUSED-eval: frame1 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:45] PAUSED-eval: frame2 [typeof this] => object
+[15:51:45] PAUSED-eval: frame2 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => vOyCg,zwuzR,zoiDJ,DWPik,PeLqQ,XGTTh,gdZss,jdKbC,dJxVA,ldTFR,tqgLg,tnJhr,MyRzp,RdkhJ,jiMmB,KJVWr,sEGly,gxdNT,igxhu,tdtMw,XvLSg,XpqMQ,nvmiO,klsDH,UecaZ,NeJrE,OIPFL,tipQS,YLTns,ihmVh,qLlov,nVLDr,CPDuo,vbUkZ,aVskq,EMIqV,KIFLo,GAjnL,lMnxk,jhZZY
+[15:51:45] PAUSED-eval: frame2 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:45] PAUSED-eval: frame2 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:45] PAUSED-eval: frame3 [typeof this] => undefined
+[15:51:45] PAUSED-eval: frame3 [(() => { try { return Object.keys(this || {}).slice(0,40).jo] => 
+[15:51:45] PAUSED-eval: frame3 [typeof script !== 'undefined' ? (script && script.src ? scri] => NO script
+[15:51:45] PAUSED-eval: frame3 [(() => { try { return typeof f !== 'undefined' ? 'f keys=' +] => f keys=
+[15:51:45] PAUSED-scope: frame0 scope0 local(None) n=0: 
+[15:51:45] PAUSED-scope: frame1 scope0 local(s) n=8: e=4; t=function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}; n=Object; r=function r(e,t,n,r,a){return o(e- -546,r,n-159)}; a=function a(e,t,n,o,r){return l(0,t-23,o- -957,0,t)}; u=function u(e,t,n,r,a){return o(t- -563,n,n-411)}; c=function c(e,t,n,o,r){return l(0,t-263,t- -1453,0,r)}; arguments=Arguments(1)
+[15:51:45] PAUSED-scope: frame1 scope1 closure(o$5) n=9: t=None; n=None; o=function o(e,t,n,o,r){return KN$1(e-63,t,n-13,e-1535)}; r=None; a=None; i=Object; l=function l(e,t,n,o,r){return KO(n-716,t-15,n-25,r)}; s=function s(e){function t(e,t,n,o,r){return l(0,t-435,o- -1671,0,r)}con; arguments=None
+[15:51:45] PAUSED: #5 resumed via CDP
+[15:51:45] action: paused_events total=5 handled=5

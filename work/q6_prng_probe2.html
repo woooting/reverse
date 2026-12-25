@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">pending</div>
+<script>
+window.__types = [];
+window.__be = null;
+(function(){
+  var origAdd = window.addEventListener;
+  window.__hook = function(type, fn, opt){
+    window.__types.push(type);
+    if (type === 'mousemove' && !window.__be) window.__be = fn;
+    return origAdd.call(this, type, fn, opt);
+  };
+  window.addEventListener = window.__hook;
+  window.__hookedFlag = (window.addEventListener === window.__hook);
+})();
+</script>
+<script src="/delect.js"></script>
+<script>
+var out = {hooked: window.__hookedFlag, types: window.__types.slice()};
+var n = _n('jsencrypt'); var g = new n; var k = g.jsencrypt.getKey();
+out.typesAfter = window.__types.slice();
+out.hasBe = !!window.__be;
+document.getElementById('out').textContent = JSON.stringify(out);
+</script>
+</body></html>
