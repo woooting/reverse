@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">pending</div>
+<script>
+window.__be = null;
+var origAdd = window.addEventListener;
+window.addEventListener = function(type, fn, opt){
+  if (type === 'mousemove' && !window.__be) window.__be = fn;
+  return origAdd.call(this, type, fn, opt);
+};
+</script>
+<script src="/yuanrenxue/materials/q6/delect.js"></script>
+<script>
+var out = {hasBe: !!window.__be};
+if (window.__be) {
+  var r0 = window.__be.call(window, {x: 123, y: 0});
+  out.afterBeCount = window.__be.count;
+}
+var n = _n('jsencrypt');
+var g = new n;
+var k = g.jsencrypt.getKey();
+var proto = Object.getPrototypeOf(k.n);
+var orig = proto.modPowInt;
+var captured = null;
+proto.modPowInt = function(e, m){ captured = this.toString(16); return orig.call(this, e, m); };
+var t = Date.parse(new Date());
+var m = r(t, 1);
+proto.modPowInt = orig;
+out.t = t; out.em = captured;
+document.getElementById('out').textContent = JSON.stringify(out);
+</script>
+</body></html>

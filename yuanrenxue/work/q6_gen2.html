@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">pending</div>
+<script src="/yuanrenxue/materials/q6/delect.js"></script>
+<script>
+window.i = '';
+var n = _n('jsencrypt');
+var JSEncrypt = (new n).jsencrypt.constructor;
+var oldEnc = JSEncrypt.prototype.encrypt;
+JSEncrypt.prototype.encrypt = function(s){ window.__plain = s; return oldEnc.call(this, s); };
+var t = Date.parse(new Date());
+window.o = window.o ? (window.o = 1) : window.o++;
+var m = r(t, window.o);
+var q = window.i += window.o + '-' + t + "|";
+document.getElementById('out').textContent = JSON.stringify({t: t, o: window.o, plain: window.__plain, m: m, q: q});
+</script>
+</body></html>

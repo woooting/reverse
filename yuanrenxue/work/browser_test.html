@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">pending</div>
+<script>
+window.__errs = [];
+const origErr = console.error;
+console.error = function(...a){ window.__errs.push(a.join(' ')); origErr.apply(console, a); };
+window.addEventListener('error', function(e){ window.__errs.push('WINDOW_ERROR: ' + e.message); });
+</script>
+<script src="../materials/q6/delect.js"></script>
+<script>
+try {
+  var out = z('testpwd', 1797557072000);
+  document.getElementById('out').textContent = JSON.stringify({out: out, len: out.length, errs: window.__errs, typeofUnescaje: typeof window.unescaje, appName: navigator.appName, o: window.o});
+} catch(e) {
+  document.getElementById('out').textContent = JSON.stringify({exception: String(e), errs: window.__errs});
+}
+</script>
+</body></html>

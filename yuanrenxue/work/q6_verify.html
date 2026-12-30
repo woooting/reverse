@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><div id="out">pending</div>
+<script src="/yuanrenxue/materials/q6/delect.js"></script>
+<script>
+var n = _n('jsencrypt'); var g = new n;
+var JSEncrypt = g.jsencrypt.constructor;
+var dec = new JSEncrypt();
+dec.setPrivateKey("-----BEGIN RSA PRIVATE KEY-----\nMIICXgIBAAKBgQDNVBz8XMTn9wWVmDDanbKCY17MoLkwWQT8BhEQSjeaHM6dLNPT\np3BQZY5At5zI+Qd68poCIkf7PjdJHsomPqw6Nbx/wdNOBarbO4cgOY5LV+pzDHKd\naTUyexmb+lxBTDUILTG1k5K5aE9CVuLXT2BlrebR7BPHNpFi8bA0Q1eaDwIDAQAB\nAoGAAQfgEWBB2MxDqemWrTJHeCIZkrtn0pdP0BgTs9o7hzmHzAAynAhmJvErkqWZ\nUuT1JafcIBCd/ePlESfnaeO8p5fZqBxU1vuLhbq7X4wHVk6dVr6mBwe9+XwtXSHQ\nrzLTKd5M+/o+WcKhtogqgp0ysvoZxflCKTtnRO7/3lyHF8kCQQDvFPnrLqUjfvF1\nijyKfj/JexSDs9Xb3G3FrWYAuH/oJTnhUmETl49GTknmEbgydPU17x1ztEMDO7WH\n44n2FRBDAkEA29uv3a9PGc2MM59Maq29yEqEq/AM+9XeRLarVNJug67Htc+NIAR/\nvUI0cx5TeUWQhvIzRz87ZYWoiRP4lUVoRQJBAKnT06dMrf9l1+zvcgvKnFLpe+wF\n3Z7cmJk3j+JpLGphrxiwJMb+/MYrLHEiGx60V86k+N3MqWFtk4hgiApmcfMCQQCH\noL2cByLH6ypbSiENCkMyRO4VV0/bJ3Mndny5JdtxNqgSu4f2wW+/5BCRF5stC8H9\nzXnesN5GYa63aW+HPjr1AkEA3y5yTwtBRTz4Q9LyHIGe9gPH3k3o533lj1xfJ2GN\nqWjkzNXjv8Tt0zgfSNaDCmmHW+h43vJuufgl3CFHQA2WSw==\n-----END RSA PRIVATE KEY-----\n");
+var plain = dec.decrypt("yE48btjZ+YpIBXGA40dl7rKJBIfVnggH66J0dXCps/z07OAC+lYkIhqtpAEk9TduqdXLlLpj8d83ZlB/HYttQsw9A7upv+M2SQ4Yq2dPE8zX2x86/qLonbBb/lbxJyWNR2zjcxhd6+0ylRyc/kEADr83gnDuptC93r67hCfUMs8=");
+var encCipher = g.jsencrypt.constructor === JSEncrypt ? (function(){
+  var pub = new JSEncrypt();
+  pub.setPublicKey("-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDNVBz8XMTn9wWVmDDanbKCY17M\noLkwWQT8BhEQSjeaHM6dLNPTp3BQZY5At5zI+Qd68poCIkf7PjdJHsomPqw6Nbx/\nwdNOBarbO4cgOY5LV+pzDHKdaTUyexmb+lxBTDUILTG1k5K5aE9CVuLXT2BlrebR\n7BPHNpFi8bA0Q1eaDwIDAQAB\n-----END PUBLIC KEY-----\n");
+  return pub.encrypt("1|1797557423000");
+})() : null;
+document.getElementById('out').textContent = JSON.stringify({jsDecrypted: plain, jsCipher: encCipher});
+</script></body></html>

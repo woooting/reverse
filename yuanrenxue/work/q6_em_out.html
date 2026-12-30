@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"></head><body>
+<div id="out">[{"t":1797558169000,"m":"5Y5z9ZgzvYJZmShbWeZ5ClLr%2FRuvBK%2B0blLuDqq%2FnWfw5l0fXjxtyjuseuRVi2cKYbJJiIIg8KWBLO7S7jzYIwtdF4cp%2Fd9zgOm7rQUWDs2vxQ21Bw5G%2FLr3j6grA21Xt5Zksr6AOMksMkUcM5qpHPOrmj3SsD2wnqrIMQnq%2F9Y%3D","em":"2671244ba3e825e7dca6c42867a18a2351545b95493e5a39cf42cf211687dc89e1dcd8a7b390aa3e4484a58c3a092500871a0058b4f4bc09e62bb2d98348b1922fc30cba57a41c5b99f6d0775cca89e5f9627324d2b4597ebccf0a37f1ac76d926e57671e068a3a5d37a3418918de00317c31373937353538313639303030"},{"t":1797558169001,"m":"1IKGVeS7hMOntrSImuBNY%2B7mbY0CmsKu0UYh7sU079DVDt3CXU7gjEpeukUDsxchCfFGGHxE%2FuSXOIUYw36Ewt2ck00hAc4KfyCa1C7%2B0pS3Z%2BMd5PoRjpen5JGCra5quXEqtqJSDXHG9L%2BiLUs1AcAQVSsGb9%2F4cjgBB5QJPwM%3D","em":"22b4a23cb39972ed385da387bd39034ef1b6c98465cc8d25be6bea6f46306946bcf7eee598e6a49737a5dfcd82b14923616863037d8198a2d5c080de91cdac9bcde033f0e4d08fe8784516515592ce5c43ff5109badcbdb5c9533db087f58e1ef35c5bb06494cbd4cae60d8b8571200317c31373937353538313639303031"},{"t":1797558169002,"m":"UtAwi5FfazCmL4tkiJIvhRQIoXFg7ES%2FFlsTwsFaawRurwWbNQSNRa7JnVrM7yPvPrwl%2F%2BDnTbRlmrCoB2MwTCWCAIZbRpu27fqQIOD4%2FBwmy9YdWOoHu5Z8mjuengKioV3jn5mm16fxAdRxOsh1PzyjTiPPXLAyQrCxvQXADwQ%3D","em":"209bf3093c01f9567a191ca1277a2ff0775d179f8c115cabb8d7726262fba216258ea15413050ce479ebeeb614239d221c705b2d829626788404fded245ca53c45411e72746e255d33fa83f3b629dd1973f4702474d64ac7451e4c363fb894f0d99558332ccaf9921368908eb40e700317c31373937353538313639303032"}]</div>
+<script src="/yuanrenxue/materials/q6/delect.js"></script>
+<script>
+var outs = [];
+var n = _n('jsencrypt');
+for (var iter = 0; iter < 3; iter++) {
+  var g = new n;
+  var k = g.jsencrypt.getKey();
+  var proto = Object.getPrototypeOf(k.n);
+  var orig = proto.modPowInt;
+  var captured = null;
+  proto.modPowInt = function(e, m){ captured = this.toString(16); return orig.call(this, e, m); };
+  var t = Date.parse(new Date()) + iter;
+  var m = r(t, 1);
+  proto.modPowInt = orig;
+  outs.push({t: t, m: m, em: captured});
+}
+document.getElementById('out').textContent = JSON.stringify(outs);
+</script>
+
+</body></html>
