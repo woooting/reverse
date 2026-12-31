@@ -32,8 +32,11 @@ def main():
     ap.add_argument("-uid", required=True, help="uid")
     args = ap.parse_args()
 
+    import xq_session
+    state = xq_session.load_state()
+    dev_id = state.get("fp_device_id", "")
     cookie = (f"xq_a_token={args.token}; xqat={args.token}; u={args.uid}; "
-              "device_id=1e29a1a4bd9d0d44d92c0266f439bbb4; is_overseas=0")
+              + (f"device_id={dev_id}; " if dev_id else "") + "is_overseas=0")
 
     tests = [
         ("行情-大盘(需登录)", "https://stock.xueqiu.com/v5/stock/batch/quote.json",

@@ -12,22 +12,15 @@ from curl_cffi import requests
 from PIL import Image
 
 from gen_w import aes_cbc_encrypt, gen_w, hcb
-from gen_wc import bb_el, encode_userresponse, find_gap_x, gen_track, track_to_string, unscramble
+from gen_wc import bb_el, encode_userresponse, find_gap_x, track_to_string, unscramble
+from bezier_track import gen_track_bezier_human
+import xq_session
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-XQ_COOKIE = ("cookiesu=841791854666654; device_id=1e29a1a4bd9d0d44d92c0266f439bbb4; "
-             "s=bt1667l7ez; bid=74791fb39b5392b13992e91879d98174_mviv9b13; is_overseas=0; "
-             "xq_a_token=b2ec1d2f21350152eebe1beb71b543eb7520e9fc; "
-             "xqat=b2ec1d2f21350152eebe1beb71b543eb7520e9fc; "
-             "xq_r_token=33cf12b596af0b9c488d620ddd524f06ceb7edd6; u=841791854666654")
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36")
-XQ_HEADERS = {"User-Agent": UA, "Referer": "https://www.xueqiu.com/",
-              "Accept": "application/json, text/plain, */*", "Cookie": XQ_COOKIE}
-GT_HEADERS = {"User-Agent": UA, "Accept": "*/*", "Referer": "https://www.xueqiu.com/",
-              "Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "no-cors",
-              "Sec-Fetch-Dest": "script", "Accept-Language": "zh-CN,zh;q=0.9"}
+# 统一会话：cookie 由 xq_session 的 Session 自动携带，不再硬编码 XQ_COOKIE
+XQ_HEADERS = xq_session.api_headers()
+GT_HEADERS = xq_session.geetest_headers()
 md5 = lambda s: hashlib.md5(s.encode()).hexdigest()
 def djb2(s):
     h = 5381
@@ -38,8 +31,11 @@ def jsonp(t):
     return json.loads(m.group(1)) if m else None
 
 
-def main(phone: str = "13800138000"):
-    sess = requests.Session(impersonate="chrome152")
+def main(phone: str = "13800138000", sess=None, state=None):
+    if state is None:
+        state = xq_session.load_state()
+    if sess is None:
+        sess = xq_session.new_session(state)
     ts = lambda: int(time.time() * 1000)
 
     # ==== 链路 1-4（已贯通部分）====
@@ -100,7 +96,7 @@ def main(phone: str = "13800138000"):
 
     # ==== 6. 轨迹 + w-C ====
     gap_x -= 5                                   # 拼图初始偏移 k=5（2026-12-18 浏览器实测校准）
-    track = gen_track(gap_x)
+    track = gen_track_bezier_human(int(gap_x))   # 贝塞尔曲线 + 类人时间节奏
     passtime = track[-1][2]
     aa = bb_el(track_to_string(track), c_arr, s_str)
     ur = encode_userresponse(gap_x, ch2)
@@ -134,6 +130,7 @@ def main(phone: str = "13800138000"):
         print(f"  geetest_challenge={ch2}")
         print(f"  geetest_validate={validate.split('|')[0]}")
         print(f"  geetest_seccode={validate.split('|')[0]}|jordan")
+        xq_session.sync_cookies(sess, state)
         return {"xq_geetest": xq.get("xq_geetest", ""), "gt": gt,
                 "challenge": ch2, "validate": validate.split("|")[0],
                 "seccode": validate.split("|")[0] + "|jordan",

@@ -18,31 +18,13 @@ import time
 from curl_cffi import requests
 
 from gen_w import aes_cbc_encrypt, gen_w, hcb
+import xq_session
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-XQ_COOKIE = (
-    "cookiesu=841791854666654; "
-    "device_id=1e29a1a4bd9d0d44d92c0266f439bbb4; "
-    "s=bt1667l7ez; "
-    "bid=74791fb39b5392b13992e91879d98174_mviv9b13; "
-    "is_overseas=0; "
-    "xq_a_token=b2ec1d2f21350152eebe1beb71b543eb7520e9fc; "
-    "xqat=b2ec1d2f21350152eebe1beb71b543eb7520e9fc; "
-    "xq_r_token=33cf12b596af0b9c488d620ddd524f06ceb7edd6; "
-    "u=841791854666654"
-)
-UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-      "(KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36")
-XQ_HEADERS = {
-    "User-Agent": UA, "Referer": "https://www.xueqiu.com/",
-    "Accept": "application/json, text/plain, */*", "Cookie": XQ_COOKIE,
-}
-GT_HEADERS = {
-    "User-Agent": UA, "Accept": "*/*", "Referer": "https://www.xueqiu.com/",
-    "Sec-Fetch-Site": "cross-site", "Sec-Fetch-Mode": "no-cors",
-    "Sec-Fetch-Dest": "script", "Accept-Language": "zh-CN,zh;q=0.9",
-}
+# 统一会话：cookie 由 xq_session 的 Session 自动携带，不再硬编码旧 XQ_COOKIE
+XQ_HEADERS = xq_session.api_headers()
+GT_HEADERS = xq_session.geetest_headers()
 
 md5 = lambda s: hashlib.md5(s.encode()).hexdigest()
 
@@ -73,7 +55,7 @@ def gen_w_b(gt: str, challenge: str, aeskey: str, passtime: int = 3417) -> str:
 
 
 def main():
-    sess = requests.Session(impersonate="chrome152")
+    sess, state = xq_session.prepare_session(fresh_home=True, force_negotiate=False)
     ts = lambda: int(time.time() * 1000)
 
     # 1. 雪球

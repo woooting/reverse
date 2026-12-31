@@ -1,22 +1,38 @@
-# Python
+# Python 缓存
 __pycache__/
 *.pyc
 
-# Node
+# Node 依赖
 node_modules/
 
 # 运行时
 *.pid
 
-# ---- 敏感凭证(绝不提交)----
+# ---- 敏感凭证（绝不提交）----
 boss/session.json
 boss/debug_joblist_req.json
 boss/debug_detail_req.json
 
-# 网页快照存档(52pojie 帖子,正文已提取为 iv8_article.txt)
+# 浏览器 profile（含 Cookies / Login Data / History 等会话数据）
+.xq_browser_profile*/
+.xq_browser_profile_run/
+
+# 雪球 / 抖音登录态与设备凭证（含 cookie、token、secret，禁止提交）
+reverse/xq_device.json
+reverse/xq_login_cookies.json
+reverse/xq_browser_state.json
+reverse/xq_browser_captured_login.json
+reverse/xq_browser_fail.png
+douyin/douyin_login_state.json
+douyin/last_comment_response.json
+
+# 独立子仓库：含微信数据库密钥与解密输出，不并入本仓库
+wx-sqlite/
+
+# 网页快照存档（52pojie 帖子，正文已提取为 iv8_article.txt）
 boss/iv8：*.html
 boss/iv8：*/
 
-# 截图(含个人信息风险,无仓库价值)
+# 截图（含个人信息风险，无仓库价值）
 playwright_probe.png
 boss/playwright_probe.png
