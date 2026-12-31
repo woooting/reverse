@@ -1,0 +1,15 @@
+{
+  "name": "boss",
+  "version": "1.0.0",
+  "description": "低频纯协议采集 BOSS 直聘「广州+爬虫」岗位(JD/薪资/公司规模/地址),导出 Excel。",
+  "main": "auto_crawl.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

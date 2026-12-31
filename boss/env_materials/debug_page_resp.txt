@@ -1,0 +1,30 @@
+
+
+HTML_HEAD:
+<!doctype html>
+<!--[if lt IE 7]><html class="ie ie6"><![endif]-->
+<!--[if IE 7]><html class="ie ie7"><![endif]-->
+<!--[if IE 8]><html class="ie ie8"><![endif]-->
+<!--[if IE 9]><html class="ie9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--><html class="standard"><!--<![endif]-->
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>BOSS直聘</title>
+
+    <script src="https://img.bosszhipin.com/static/zhipin/geek/sdk/browser-check-v2.js" crossorigin="anonymous" async></script>
+    
+    
+        <script>Object.defineProperty(window,"_curServerTag",{value:"prod",writable:!1,configurable:!1,enumerable:!0})</script>
+        
+
+
+    <script src="https://static.zhipin.com/assets/sdk/apm/patas.2.3.4.min.js" crossorigin="anonymous"></script>
+
+    <script>try{function getCookieValue(e){var r=document.cookie.match(new RegExp("(?:^|;\\s*)"+e+"=([^;]*)"));return r?decodeURIComponent(r[1]):""}var __aValue=getCookieValue("__a"),isProd="prod"===window._curServerTag,apmIgnoreErrors=["ResizeObserver","Script error","Unexpected token","后羿采集器",/program files/i,/^(.*-extension:\/\/)/,"geetest","cstaticdun"];window.APM&&window.APM.init({appKey:isProd?"ObsSRskiryhn60pf":"4Dcq7jBIr5VWWi1Q",bizType:"zhipin_geek_spa_web",isBizResponseError:(e,r)=>!1,hasSkeleton:!1,extraData:{buildVersion:"6887",kaUid:localStorage.getItem("ka-uid"),deviceId:__aValue,buildTool:"rspack",updateDate:"20260508"},ignoreErrors:apmIgnoreErrors,ignoreSources:apmIgnoreErrors,ignoreStackSources:apmIgnoreErrors,ignoreConsoleErrorPatterns:["终止请求","拒绝访问。","Request aborted","Network Error","timeout of 60000ms exceeded","SecurityError","Request failed"],ignoreUrls:[]})}catch(e){}</script>
+
+    <script>var isProdEnv="prod"===window._curServerTag;function initWarlockData(){var a="prod"===window

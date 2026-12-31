@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# 运行时
+*.pid
+
+# ---- 敏感凭证(绝不提交)----
+boss/session.json
+boss/debug_joblist_req.json
+boss/debug_detail_req.json
+
+# 网页快照存档(52pojie 帖子,正文已提取为 iv8_article.txt)
+boss/iv8：*.html
+boss/iv8：*/
+
+# 截图(含个人信息风险,无仓库价值)
+playwright_probe.png
+boss/playwright_probe.png

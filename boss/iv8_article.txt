@@ -1,0 +1,496 @@
+===== 帖子0 =====
+521105  2026-5-20 11:40 ༭ 
+
+iv8 ǻ V8 ĸ Python ԭչ C++ ʵ APIṩ߿ɿء߱ BOM/DOM/CSSOM ģ⣬ API  Chrome DevTools Զ̵ԣ Python ֱ Web  JavaScript
+
+Ŀַgithub.com/HanZzzzz000/iv8
+
+PyPIpypi.org/project/iv8
+
+װpip install iv8
+
+abogush5st__zp_stoken__6ֿ examples/ ﶼʹʾãӭ GitHub  Star
+
+
+ĽѧϰоȫϷԶʹãɹδȨָĩ
+
+
+
+һ˵ΪʲôҪ
+
+£
+
+ node jsdom ףԼ Proxy / Object.defineProperty һͨ޲·ʲô㶼ܲѵڳɱ   document.all  [[IsHTMLDDA]] ڲ slot Context ݡObject.keys(window) ö˳ÿһдҪдԷκνǶȶʶ𲻳ÿվõһײɢɢȲͨáάҲۡ Python Ŀٱһ Node ŽӣͲš
+
+һ· ԶPuppeteer / Playwright / DrissionPage ֱӿҲԣ1000 Ҫ 1000  Chrome ʵڴȱCDP ЭִӶϣܾ͵öѻ workerɱߡ
+
+iv8 ߵǵ· V8  V8 ֮ C++ һʱ  JS Proxy ģ⣬ C++ ʵ HTMLDivElementdocument.cookienavigator.webdrivercrypto.subtle.digest Щ JS ܹ۲쵽󡢷ԭؼ߽塣ײ㾡 Chromium / Blink İģߣڲο ScriptWrappable / WrapperTypeInfo Ķ֯ʽ
+
+ֱ׽ǰ JS "򲹶"iv8  C++ ""
+
+
+iv8 ʲô
+
+
+
+
+
+
+
+
+
+system_architecture.png (206.8 KB, ش: 2)
+
+
+ظ
+
+
+
+system_architecture
+
+2026-5-5 16:53 ϴ
+
+
+
+
+
+
+
+
+
+
+
+
+
+ͼעļżܹ / ʱ / ͼ iv8 °ڲĵƷ汣ģͣʵջ / Աġܸʲô½Ϊ׼
+
+
+һ仰
+
+ ƴ ش
+import iv8
+
+with iv8.JSContext() as ctx:
+    print(ctx.eval("navigator.userAgent"))
+    print(ctx.eval("navigator.webdriver"))
+    print(ctx.eval("typeof document.all"))
+
+ģ
+
+ ƴ ش
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) ...Chrome/124.0.0.0 Safari/537.36
+False
+undefined
+
+document.all һвַƴӳģ V8  [[IsHTMLDDA]]   typeof document.all === 'undefined'  document.all !== undefined JS ģⲻ"Բ + "壬ֻ native addon iv8 ֱ V8 JS ľʵ [[IsHTMLDDA]] Ϊ
+
+ÿ JSContext ڲռһ V8 Isolate window 򣬸 70+ HTML Ԫؽӿڡ25+ CSS ͡80+ ¼͡30+ WebGL չԼ SubtleCryptoAES-GCM / RSA-OAEP / ECDH / ECDSA / HMAC / HKDF / PBKDF2iv8.JSContext.get_defaults() һӡ 200 Уȫǿͨ environment ǵֶָΡ
+
+
+30 
+
+һ򵥵ҳأ
+
+ ƴ ش
+import iv8
+
+with iv8.JSContext() as ctx:
+    ctx.eval("""
+        window.__iv8__.page.load({
+            baseURL: 'https://example.com/',
+            html: '<html><head><script>window.x = navigator.userAgent.length;</script></head><body><div id="app">Hello</div></body></html>'
+        });
+    """)
+    print(ctx.eval("window.x"))                                       # UA 
+    print(ctx.eval("document.getElementById('app').textContent"))     # "Hello"
+    print(ctx.eval("document.URL"))                                   # 'https://example.com/'
+
+page.load ʽ + űִ + ¼ɷ innerHTML ְַȥ¡HTML  <script> ͣѽűִУű bundle ƥ䣩Ȼɷ DOMContentLoaded / loadͬ document.URL  location.href
+
+ʱϸ Chrome ڲ feature Chrome 111+ Ĭõ kTimedHTMLParserBudgetHTML parser ֻ token óִȨĬ 10ms  elapsed-time budget parser-blocking űϹԤ㣬parser  yield setTimeout(fn, 0) ֵںлһiv8  UA  Chrome 汾ţ汾߽ǷΪ  UA д Chrome 110  Chrome 124ͬһҳĽűִ˳ܾͲһ
+
+
+
+
+
+
+
+
+
+Key Event Timing.png (146.35 KB, ش: 2)
+
+
+ظ
+
+
+
+Key Event Timing
+
+2026-5-5 17:00 ϴ
+
+
+
+
+
+
+
+
+
+
+
+
+
+ͼעͼ°¼ʱͼ˵ iv8 ҳؽ׶εĿꣻʵֺ page.load / ¼ѭ / ߼ʱ
+
+
+ֻҪ HTML  DOM ȡһ·  document.documentElement.innerHTML = "..."ͺܶ࣬űִС¼Ҳɷ·ã
+
+
+ġܸʲô
+
+ص㲻ǰ Chrome  Pythonǰѡܷ JSӰɰܵļȣ񡢿ɵԡAPI ·ɿʱ䡢αװԼԴģ͡
+
+4.1 ָã200+ ֶΣһ profile л
+
+ environment Ҳܣһ Chrome / Windows ˵ĶָơҪлֱӴֵ䣬ûֶαĬֵ
+
+ ƴ ش
+with iv8.JSContext(environment={
+    "navigator": {
+        "userAgent": "Mozilla/5.0 ... Chrome/124.0.0.0 Safari/537.36",
+        "platform": "Win32",
+        "language": "zh-CN",
+        "languages": ["zh-CN", "en-US"],
+        "hardwareConcurrency": 8,
+        "deviceMemory": 8,
+    },
+    "screen": {"width": 1920, "height": 1080},
+    "webgl": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060)",
+    },
+    "location": {"href": "https://example.com/page"},
+}) as ctx:
+    ...
+
+ʱ / Ȩ / Canvas Ϊ config ָƽ
+
+ ƴ ش
+iv8.JSContext(config={"timezone": "Asia/Shanghai"})
+
+4.2 DevTools ԣܿܲ׼
+
+mode="debug" üwith_devtools(port=9229)  Chrome DevTools Protocol Ȼ Chrome  devtools://devtools/bundled/inspector.html?ws=localhost:9229 attach  iv8  JSContext
+
+ ƴ ش
+with iv8.JSContext(mode='debug').with_devtools(port=9229, watch_apis=["navigator.userAgent"]) as ctx:
+    ctx.eval("vdebugger;")              #  Chrome DevTools ͣ
+    ctx.eval("navigator.userAgent;")     #  Chrome DevTools ͣ
+
+ϸڣ
+
+
+
+debugger; ܶ෴ JS ϲ setInterval(() => debugger, 100) ѭ㷴ԣiv8  V8 ԭ debugger; ĳɿղҪϵʱ vdebugger;Ϊԭ debugger һ¡
+
+
+
+
+console  vconsolewith_devtools(enable_console=False) ֮󣬱׼ console ת DevTools ConsoleҪ DevTools ￴Լĵ vconsole.log()
+
+
+
+
+watch_apisѹĵ API нȥдʱԶϵ㡣ضȻĴ׷˭ navigator.userAgent / document.cookieֹҶϵȵöࡣ
+
+
+
+
+
+
+
+
+
+
+
+
+devtools.png (251.37 KB, ش: 2)
+
+
+ظ
+
+
+
+devtools
+
+2026-5-5 16:57 ϴ
+
+
+
+
+
+
+
+
+
+
+
+
+4.3 API ʵüأ֪Է̽ʲô
+
+debug ģʽ£iv8 ¼ API Ķ / д /  / ãسڣ Object.keysObject.getOwnPropertyDescriptorReflect.ownKeysFunction.prototype.toStringJSON.stringify ȡ
+
+ԲʵãĿ JS ʾֻĳ֧ĬĬжϡԡAPI ܰ·ȶĸֶΡöĸ󡢵ĸԭ֪òָơö˳򣬻ǲʱ
+
+4.4 ߼ʱ¼ѭȴʵʱ
+
+¼ѭ / ΢׶ƽsetTimeoutsetIntervalrequestAnimationFrameXHR صںPromise صqueueMicrotaskMutationObserver ΢
+
+ܵص ߼ʱƽtime_mode="logical"Ĭϣ£__iv8__.eventLoop.advance(250) ʾʱƽ 250ms¼ѭⲻǡʵʱ䡱ҪȴʵǽȻ
+
+ ƴ ش
+with iv8.JSContext(time_mode="logical") as ctx:
+    ctx.eval("""
+        var log = [];
+        setTimeout(() => log.push('macro-100'), 100);
+        setTimeout(() => log.push('macro-200'), 200);
+        Promise.resolve().then(() => log.push('micro'));
+    """)
+    ctx.eval("window.__iv8__.eventLoop.advance(250)")     # ƽ 250ms
+    print(ctx.eval("log"))
+    # ['micro', 'macro-100', 'macro-200']
+
+Ŀ߼ʵʱ POW ʱУ飬е time_mode="system" JS ɼʱϵͳʱêAPI÷οĿREADME
+
+4.5 wrapNativeʱҲҪԭ
+
+wrapNative  JS αװ [native code]Function.prototype.toString.call(fn) Ҳٲˣ
+
+ ƴ ش
+ctx.eval("""
+    var myFunc = window.__iv8__.wrapNative(function(x) { return x * 2; }, 'myFunc');
+""")
+print(ctx.eval("myFunc.toString()"))   # function myFunc() { [native code] }
+
+ʺһЩֲ polyfill Ŀվʱ MessageChannel Ŀ SDK ֻõСһĶͨ JS һ Function.prototype.toString 򿪾¶ڣwrapNative ܰʱαװԭͲĿɹ۲졣
+
+Ҳ滻ĳЩ JS ҵಹԶ庯һ Object.keysMessageChannel λʱ toString() Ȼԭʱ C++ ԭ hook °ȫٵչ
+
+
+塢ʵսĿ
+
+
+оޣѡдԵվйԡʾű GitHub ֿ examples/ Ŀ¼鿴ںϷȨ¸֣طɱ߽ĩվ㷽Ϊĳʾʣɵֿ issueἰʱɾ
+
+
+5.1  6
+
+
+ requests һ HTML + JS
+
+iv8  page.load  HTMLԴι resources
+
+¼ѭ꣬ document.cookie ֺõ cookie
+
+ iv8 ﷢ XHRһ淢ֻǴ XHR  hook
+
+ __iv8__.netLog.entries һ¼ url Ǳӹ׺ʵ URLcookieHeader  cookie
+
+Python  URL + cookie  requests ʵ
+
+
+ĴʮУѡ examples/.py
+
+ ƴ ش
+with iv8.JSContext() as ctx:
+    resp1 = requests.get(page_url, headers=headers)
+    js_code = requests.get(js_url, ...).text
+
+    ctx.expose({
+        "baseURL": page_url, "html": resp1.text,
+        "headers": [[k, v] for k, v in resp1.raw.headers.items()],
+        "resources": {js_url: js_code},
+    }, "s1")
+    ctx.eval("window.__iv8__.page.load(window.__iv8__.data.s1)")
+    ctx.eval("window.__iv8__.eventLoop.sleep(100)")
+
+    cookies_str = ctx.eval(
+        "window.__iv8__.netLog.entries[window.__iv8__.netLog.entries.length - 1].cookieHeader"
+    )
+
+    ...
+    # ɴ׺URL
+    ctx.eval(f"""
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '{url}');
+        xhr.send('{body_str}');
+    """)
+
+    entry = ctx.eval("window.__iv8__.netLog.entries[window.__iv8__.netLog.entries.length - 1]")
+    api_url = entry['url']           # ǩ׺
+    final_cookie = entry['cookieHeader']
+
+    response = requests.post(api_url, json=data, headers={**headers, "Cookie": final_cookie})
+
+
+6.5汾ĳӪҵҪ־ԵЩ
+
+
+5.2 __zp_stoken__
+
+examples/zp_stoken.pyӿڵһη code=37 seed / name / tsҪһ JS  __zp_stoken__ 
+
+ǩһУ
+
+ ƴ ش
+token = ctx.eval(f"encodeURIComponent((new window.ABC).z({seed}, {ts}));")
+
+ session.cookies.set("__zp_stoken__", token) طcode=0ְλб
+
+
+
+
+ʵ⻷ Intel Core i7-14700 / Windows 10 / Python 3.11
+
+
+
+
+ά
+ָ
+
+
+
+
+
+ٶ
+
+===== 帖子1 =====
+521105  2026-5-8 02:50
+
+Ǻظˣͷ˸ʾУȥ
+
+
+£  д һЧ ģ
+
+
+
+1.  ctx.expose({
+
+        "baseURL": page_url, "html": resp1.text,
+
+        "headers": [[k, v] for k, v in resp1.raw.headers.items()],
+
+        "resources": {js_url: js_code},
+
+    }, "s1")
+
+    ctx.eval("window.__iv8__.page.load(window.__iv8__.data.s1)")
+
+    ctx.eval("window.__iv8__.eventLoop.sleep(100)")  
+
+
+
+2.  # 1. ִеһjs
+
+    ctx.eval(inline_scripts[1])
+
+
+
+    # 2. ִⲿ JS
+
+    ctx.eval(js_response.text, name=environment['location']['origin']+ js_path)
+
+
+
+    # 3. ִһű̬_$gO() ȣ
+
+    ctx.eval(inline_scripts[-1])
+
+===== 帖子2 =====
+ǳл
+
+
+
+ ***$.pyΪ ˺üΣ
+
+
+
+<div>
+
+                <b>ȴ</b>
+
+                1-3Сʱ
+
+            </div>
+
+            <div>
+
+                <b>Ϲ</b>
+
+                ʹ
+
+            </div>
+
+===== 帖子3 =====
+cdpᾭ𣿻киrustaiͷ
+
+===== 帖子4 =====
+xixicoco  2026-5-7 11:58
+
+cdpᾭ𣿻киrustaiͷ
+
+
+Ŀǰû
+
+===== 帖子5 =====
+billpeace  2026-5-7 18:30
+
+ǳл
+
+
+
+ ***$.pyΪ ˺üΣ
+
+
+Ǻظˣͷ˸ʾУȥ
+
+===== 帖子6 =====
+ԣֶǸȿ㡣
+
+===== 帖子7 =====
+Aerfa9527  2026-5-8 10:07
+
+ԣֶǸȿ㡣
+
+
+
+
+ֶ  ôܲȫأ ô˲
+
+===== 帖子8 =====
+521105  2026-5-8 02:50
+
+Ǻظˣͷ˸ʾУȥ
+
+
+л л
+
+===== 帖子9 =====
+billpeace  2026-5-8 14:43
+
+£  д һЧ ģ
+
+
+
+1.  ctx.expose({
+
+
+- `expose` Python ݷŵ JS/V8 㣬 JS Դȡ
+
+- `page.load`ҳ DOM/HTML ̣ HTMLԶҳ `<script>` JS Ҫܴ `resources` С
+
+- `sleep(100)`ƽ iv8 ¼ѭ/߼ʱ䣬 timermicrotask첽ȡ
+
+
+
+ַʽ˵û̫顣һ̸淶ڶִЧʸߣûƽ¼DOMContentLoaded/load
